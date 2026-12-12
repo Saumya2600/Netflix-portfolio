@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   FaHome, 
   FaBriefcase, 
@@ -9,6 +10,15 @@ import {
 } from 'react-icons/fa';
 import './Navbar.css';
 import blueImage from '../images/blue.png';
+import { SPRINGS, FADE } from '../motion/tokens';
+
+const navItems = [
+  { to: '/', label: 'Home', icon: <FaHome /> },
+  { to: '/work-experience', label: 'Work Experience', icon: <FaBriefcase /> },
+  { to: '/skills', label: 'Skills', icon: <FaTools /> },
+  { to: '/projects', label: 'Projects', icon: <FaProjectDiagram /> },
+  { to: '/contact-me', label: 'Contact Me', icon: <FaEnvelope /> },
+];
 
 const Navbar: React.FC = () => {
   const location = useLocation();
@@ -23,8 +33,16 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setIsSidebarOpen(false);
+  }, [location.pathname]);
+
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
   const closeSidebar = () => setIsSidebarOpen(false);
+  const isActive = (path: string) =>
+    path === '/'
+      ? location.pathname === '/' || location.pathname.startsWith('/profile') || location.pathname === '/browse'
+      : location.pathname === path;
 
   return (
     <>
@@ -35,15 +53,21 @@ const Navbar: React.FC = () => {
             <span className="navbar-logo-text">Saumya Shah</span>
           </Link>
           <ul className="navbar-links">
-            <li><Link to="/browse">Home</Link></li>
-            <li><Link to="/work-experience">Professional</Link></li>
-            <li><Link to="/skills">Skills</Link></li>
-            <li><Link to="/projects">Projects</Link></li>
-            <li><Link to="/contact-me">Hire Me</Link></li>
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className={isActive(item.to) ? 'active' : ''}
+                  aria-current={isActive(item.to) ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div className="navbar-right">
-          <button className="hamburger" onClick={toggleSidebar} aria-label="Toggle sidebar">
+          <button className="hamburger" onClick={toggleSidebar} aria-label="Toggle sidebar" aria-expanded={isSidebarOpen}>
             <div></div>
             <div></div>
             <div></div>
@@ -58,43 +82,43 @@ const Navbar: React.FC = () => {
       </nav>
 
       {/* Sidebar Navigation */}
-      <div 
-        className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`} 
-        onClick={closeSidebar}
-      ></div>
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            className="sidebar-overlay open"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={FADE}
+            onClick={closeSidebar}
+          />
+        )}
+      </AnimatePresence>
 
-      <div className={`sidebar ${isSidebarOpen ? 'open' : ''}`}>
+      <motion.aside
+        className={`sidebar ${isSidebarOpen ? 'open' : ''}`}
+        initial={false}
+        animate={{ x: isSidebarOpen ? '0%' : '-100%' }}
+        transition={SPRINGS.base}
+      >
         <div className="sidebar-logo">
           <span className="sidebar-logo-text">Saumya Shah</span>
         </div>
         <ul>
-          <li>
-            <Link to="/browse" onClick={closeSidebar}>
-              <FaHome /> Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/work-experience" onClick={closeSidebar}>
-              <FaBriefcase /> Professional
-            </Link>
-          </li>
-          <li>
-            <Link to="/skills" onClick={closeSidebar}>
-              <FaTools /> Skills
-            </Link>
-          </li>
-          <li>
-            <Link to="/projects" onClick={closeSidebar}>
-              <FaProjectDiagram /> Projects
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact-me" onClick={closeSidebar}>
-              <FaEnvelope /> Hire Me
-            </Link>
-          </li>
+          {navItems.map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                onClick={closeSidebar}
+                className={isActive(item.to) ? 'active' : ''}
+                aria-current={isActive(item.to) ? 'page' : undefined}
+              >
+                {item.icon} {item.label}
+              </Link>
+            </li>
+          ))}
         </ul>
-      </div>
+      </motion.aside>
     </>
   );
 };

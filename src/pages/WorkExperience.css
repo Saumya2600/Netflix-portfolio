@@ -1,12 +1,21 @@
 .vertical-timeline-element-content {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
 }
 
-.vertical-timeline-element-content:hover {
-  transform: scale(1.02);
+.vertical-timeline-element-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+  border-radius: inherit;
 }
 
+.vertical-timeline-element-content:hover::after {
+  opacity: 1;
+}
 
 .timeline-container {
   text-align: center;
@@ -15,27 +24,29 @@
 }
 
 .timeline-title {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2rem);
   color: #fff;
   font-weight: bold;
   margin-bottom: 40px;
   display: inline-block;
   text-align: center;
-  opacity: 0; /* Start invisible */
-  transform: translateY(20px); /* Start slightly lower */
-  animation: fadeInUp 2s ease-in-out both; /* Animation properties */
 }
 
-/* Define the keyframes for the fade-in-up animation */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.vertical-timeline-element-location {
+  font-size: clamp(0.92rem, 0.9rem + 0.1vw, 0.98rem);
+  color: #444;
+  margin: 0 0 0.5em;
+}
+
+.vertical-timeline-element-bullets {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+  line-height: 1.5;
+}
+
+.vertical-timeline-element-bullets li {
+  margin-bottom: 0.4em;
 }
 
 /* Fix date text color on smaller screens for light cards */

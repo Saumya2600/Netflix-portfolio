@@ -1,0 +1,16 @@
+.spring-row {
+  overflow: hidden;
+  padding-bottom: 10px;
+  touch-action: pan-y;
+}
+
+.spring-row-track {
+  display: flex;
+  gap: 15px;
+  width: max-content;
+  cursor: grab;
+}
+
+.spring-row-track:active {
+  cursor: grabbing;
+}

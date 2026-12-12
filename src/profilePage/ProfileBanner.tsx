@@ -3,12 +3,19 @@ import './ProfileBanner.css';
 import PlayButton from '../components/PlayButton';
 import MoreInfoButton from '../components/MoreInfoButton';
 
-// Hardcode Saumya Shah's profile banner data
+// Content from the portfolio brief
 const bannerData = {
-  headline: "Saumya Shah - Full Stack Developer",
-  profileSummary: "Hi, I’m a passionate Software Developer with over a 2 years of experience. I specialize in building scalable and user-friendly web applications using React.js, Node.js, and AWS. With hands-on experience in full-stack development, data integration, and cloud technologies, I thrive on solving complex problems and delivering impactful solutions. When I’m not coding, you’ll find me exploring new technologies, contributing to open-source projects, or working on personal projects that challenge me to grow. I’m always eager to learn, collaborate, and create something meaningful. Let’s build something amazing together!",
-  resumeLink: { url: "https://drive.google.com/file/d/1UZ4VzHw8aFEtw0rj-faE1V6ITxIbwd-8/view?usp=drive_link" }, // Replace with your actual resume link
-  linkedinLink: "https://www.linkedin.com/in/saum26/" // Replace with your actual LinkedIn URL
+  name: "Saumya Shah",
+  experience: "3+ years of experience",
+  headline: "Software engineer who takes AI automation from ambiguous business problems to production on Azure and AWS.",
+  bio: [
+    "I am a software engineer based in Halifax, Nova Scotia. I build AI document processing systems for insurance claims work on Azure and AWS, and I work directly with the people who use them.",
+    "Before that I built data dashboards, and I hold a Master of Applied Computer Science from Dalhousie University."
+  ],
+  resumeLink: { url: "https://drive.google.com/file/d/1UZ4VzHw8aFEtw0rj-faE1V6ITxIbwd-8/view?usp=drive_link" },
+  linkedinLink: "https://www.linkedin.com/in/saum26/",
+  githubLink: "https://github.com/Saumya2600",
+  email: "shahsaumya261@gmail.com"
 };
 
 const ProfileBanner: React.FC = () => {
@@ -23,14 +30,24 @@ const ProfileBanner: React.FC = () => {
   return (
     <div className="profile-banner">
       <div className="banner-content">
-        <h1 className="banner-headline" id='headline'>{bannerData.headline}</h1>
-        <p className="banner-description">
-          {bannerData.profileSummary}
-        </p>
+        <p className="banner-experience">{bannerData.experience}</p>
+        <h1 className="banner-headline" id='headline'>{bannerData.name}</h1>
+        <p className="banner-tagline">{bannerData.headline}</p>
+
+        <div className="banner-description">
+          {bannerData.bio.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
 
         <div className="banner-buttons">
           <PlayButton onClick={handlePlayClick} label="Resume" />
           <MoreInfoButton onClick={handleLinkedinClick} label="LinkedIn" />
+        </div>
+
+        <div className="banner-links">
+          <a href={`mailto:${bannerData.email}`}>{bannerData.email}</a>
+          <a href={bannerData.githubLink} target="_blank" rel="noopener noreferrer">github.com/Saumya2600</a>
         </div>
       </div>
     </div>

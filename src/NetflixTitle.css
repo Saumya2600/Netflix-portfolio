@@ -22,7 +22,7 @@
   text-transform: uppercase; /* Match the all-caps style of the original */
   opacity: 0;
   transform: scale(0.8);
-  animation: fadeIn 0.5s forwards ease-in;
+  animation: fadeIn var(--dur-base) var(--ease-out) forwards;
   text-align: center;
   margin: 0; /* Remove default margins for h1 */
 }
@@ -40,8 +40,8 @@
   border-radius: 5px;
   cursor: pointer;
   opacity: 0; /* Start hidden */
-  animation: fadeIn 0.5s forwards ease-in 0.2s; /* Fade in with a slight delay after the title */
-  transition: background-color 0.3s ease;
+  animation: fadeIn var(--dur-base) var(--ease-out) 0.1s forwards; /* Fade in after the title */
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .get-started-button:hover {

@@ -9,7 +9,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div>
       <Navbar />
-      <div className="content">{children}</div>
+      <main className="content">{children}</main>
     </div>
   );
 };

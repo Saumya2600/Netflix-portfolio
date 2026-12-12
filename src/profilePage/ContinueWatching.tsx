@@ -1,6 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import './ContinueWatching.css';
+import SpringRow from '../components/SpringRow';
+import { SPRINGS } from '../motion/tokens';
+
+const MotionLink = motion(Link);
 
 type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventure';
 
@@ -40,17 +45,24 @@ const ContinueWatching: React.FC<ContinueWatchingProps> = ({ profile }) => {
 
   return (
     <div className="continue-watching-row">
-      <h2 className="row-title">Continue Watching for {profile}</h2>
-      <div className="card-row">
+      <h2 className="row-title">More work</h2>
+      <SpringRow>
         {continueWatching.map((pick, index) => (
-          <Link to={pick.link} key={index} className="pick-card">
+          <MotionLink
+            to={pick.link}
+            key={index}
+            className="pick-card"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={SPRINGS.base}
+          >
             <img src={pick.imgSrc} alt={pick.title} className="pick-image" loading="lazy" decoding="async" />
             <div className="overlay">
               <div className="pick-label">{pick.title}</div>
             </div>
-          </Link>
+          </MotionLink>
         ))}
-      </div>
+      </SpringRow>
     </div>
   );
 };

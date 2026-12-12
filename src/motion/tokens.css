@@ -1,0 +1,61 @@
+/* Motion tokens. Same numbers as src/motion/tokens.ts. */
+:root {
+  --dur-fast: 0.15s;
+  --dur-base: 0.3s;
+  --dur-press: 100ms;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* One entrance fade per page. 300ms, no bounce. */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: page-fade var(--dur-base) var(--ease-out) both;
+}
+
+/* Press feedback for elements that motion does not drive. */
+.play-button:active,
+.more-info-button:active,
+.contact-item:active,
+.badge-link:active,
+.genre-card:active,
+.album-card:active,
+.tech-badge:active,
+.book-card:active,
+.blog-card:active,
+.certification-card:active,
+.profile-card:active,
+.blog-link:active,
+.contact-link:active,
+.navbar-links li a:active,
+.sidebar ul li a:active,
+.hamburger:active,
+.profile-icon:active {
+  transform: scale(0.97) !important;
+  transition: transform var(--dur-press) ease-out !important;
+}
+
+/* Respect the system setting. Movement becomes a short cross-fade. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-property: opacity, background-color, color, border-color !important;
+    transition-duration: var(--dur-fast) !important;
+    scroll-behavior: auto !important;
+  }
+
+  .page-enter {
+    animation: page-fade var(--dur-fast) ease-out both !important;
+  }
+}

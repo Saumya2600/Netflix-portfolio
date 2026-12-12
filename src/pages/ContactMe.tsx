@@ -1,21 +1,24 @@
 import React from 'react';
 import './ContactMe.css';
 import profilePic from '../images/grad.jpg';
-import { FaEnvelope, FaPhoneAlt, FaCoffee, FaLinkedin } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaCoffee, FaLinkedin, FaGithub } from 'react-icons/fa';
 
+// Contact details from the portfolio brief
 const userData = {
   name: "Saumya Shah",
-  title: "Full Stack Developer | Data Integration Specialist",
-  summary: "I'm a passionate developer with experience in full-stack web development, cloud technologies, and data integration.",
-  companyUniversity: "Graphite Innovation & Technology, Dalhousie University",
+  title: "Software engineer who takes AI automation from ambiguous business problems to production on Azure and AWS.",
+  summary: "I build AI document processing systems for insurance claims work on Azure and AWS, and I work directly with the people who use them.",
+  companyUniversity: "Davies Ember Inc., Dalhousie University",
   linkedinLink: "https://www.linkedin.com/in/saum26/",
+  githubLink: "https://github.com/Saumya2600",
   email: "shahsaumya261@gmail.com",
-  phoneNumber: "(+1) 902-993-0448"
+  phoneNumber: "+1 902-993-0448"
 };
 
 const ContactMe: React.FC = () => {
   return (
-    <div className="contact-container">
+    <div className="contact-container page-enter">
+      <h1 className="contact-title">Contact Me</h1>
       <div className="linkedin-badge-custom">
         <img src={profilePic} alt={userData.name} className="badge-avatar" />
         <div className="badge-content">
@@ -45,8 +48,19 @@ const ContactMe: React.FC = () => {
         </div>
         <div className="contact-item">
           <FaPhoneAlt className="contact-icon" />
-          <a href={`tel:${userData.phoneNumber}`} className="contact-link">
+          <a href={`tel:${userData.phoneNumber.replace(/\s/g, '')}`} className="contact-link">
             {userData.phoneNumber}
+          </a>
+        </div>
+        <div className="contact-item">
+          <FaGithub className="contact-icon" />
+          <a
+            href={userData.githubLink}
+            className="contact-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/Saumya2600
           </a>
         </div>
         <div className="contact-fun">

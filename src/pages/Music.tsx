@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import './Music.css';
+import { SPRINGS } from '../motion/tokens';
 import albumCover1 from '../images/Hotelcalifornia.jpg'; // Hotel California by The Eagles
 import albumCover2 from '../images/ac-dc.jpg'; // Back in Black by AC/DC
 import albumCover3 from '../images/guns-n-roses.webp'; // Appetite for Destruction by Guns N' Roses
@@ -85,7 +87,8 @@ const Music: React.FC = () => {
     : favoriteAlbums.filter(album => album.genre === selectedGenre);
 
   return (
-    <div className="music-page">
+    <div className="music-page page-enter">
+      <h1 className="music-title">Music</h1>
       <div className="quote">
         <p>“Rock and Roll isn’t a genre, it’s a way of life.” 🎸</p>
       </div>
@@ -94,14 +97,16 @@ const Music: React.FC = () => {
         <h3>Explore by Genre</h3>
         <div className="genres">
           {favoriteGenres.map((genre, index) => (
-            <div
+            <motion.div
               key={index}
               className={`genre-card ${selectedGenre === genre ? 'selected' : ''}`}
-              style={{ animationDelay: `${index * 0.2}s` }}
               onClick={() => setSelectedGenre(genre)}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRINGS.base}
             >
               <p>{genre}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -111,19 +116,26 @@ const Music: React.FC = () => {
         <div className="albums">
           {filteredAlbums.length > 0 ? (
             filteredAlbums.map((album, index) => (
-              <div key={index} className="album-card" style={{ animationDelay: `${index * 0.3}s` }}>
+              <motion.div
+                key={index}
+                className="album-card"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={SPRINGS.base}
+              >
                 <img
                   src={album.imgSrc}
                   alt={album.title}
                   className="album-image"
-                  onError={() => console.log(`Failed to load image for ${album.title}`)}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="album-details">
                   <h4>{album.title}</h4>
                   <p>by {album.artist}</p>
                   <span className="album-genre">{album.genre}</span>
                 </div>
-              </div>
+              </motion.div>
             ))
           ) : (
             <p>No albums found for this genre.</p>

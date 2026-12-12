@@ -1,5 +1,5 @@
 .skills-container {
-  padding: 40px;
+  padding: clamp(24px, 4vw, 40px);
   text-align: center;
   color: #fff;
   max-width: 1000px;
@@ -7,7 +7,7 @@
 }
 
 .skills-title {
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   color: #e50914; /* Netflix red */
   margin-bottom: 30px;
 }
@@ -20,22 +20,38 @@
 }
 
 .skill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background-color: #1e1e1e;
   border-radius: 10px;
   padding: 20px;
   text-align: center;
   color: #e6e6e6;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-.skill-card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.5); /* Netflix red glow on hover */
-  cursor: pointer;
+/* Hover glow as an opacity layer, not an animated shadow. */
+.skill-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.skill-card:hover::after {
+  opacity: 1;
 }
 
 .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.4rem;
   font-size: 2rem;
   color: #e50914; /* Netflix red */
   margin-bottom: 10px;
@@ -43,71 +59,23 @@
 
 .skill-name {
   display: flex;
+  align-items: flex-start;
   justify-content: center;
-}
-
-.letter {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(-20px);
-  animation: dropIn 0.5s forwards ease-out;
-}
-
-@keyframes dropIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  min-height: 2.6em; /* keeps descriptions on one line across a row */
+  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem);
+  margin: 10px 0 6px;
 }
 
 .skill-description {
-  font-size: 0.9rem;
-  color: #999;
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+  color: #b3b3b3;
 }
 
-
-.skills-title {
-  font-size: 2.5rem;
-  color: #da8185; /* Netflix red */
-  margin-bottom: 30px;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeSlideIn 1s ease forwards;
-}
-
-/* Category Animation */
 .category-title {
-  font-size: 1.8rem;
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
   color: #e6e6e6;
   margin: 30px 0 20px;
   border-bottom: 2px solid #e50914;
   padding-bottom: 5px;
   display: inline-block;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeSlideIn 0.8s ease forwards;
-}
-
-.category-title:nth-child(1) {
-  animation-delay: 0.2s;
-}
-.category-title:nth-child(2) {
-  animation-delay: 0.4s;
-}
-.category-title:nth-child(3) {
-  animation-delay: 0.6s;
-}
-.category-title:nth-child(4) {
-  animation-delay: 0.8s;
-}
-.category-title:nth-child(5) {
-  animation-delay: 1s;
-}
-
-/* Keyframe for Slide and Fade-in Animation */
-@keyframes fadeSlideIn {
-  to {
-    opacity: 1;
-    transform: translateY(10);
-  }
 }

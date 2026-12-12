@@ -6,52 +6,81 @@ import { IoSchool as SchoolIcon } from 'react-icons/io5';
 import { FaStar as StarIcon } from 'react-icons/fa';
 import './WorkExperience.css';
 
-const timeLineData = [
-   {
-    timelineType: "work",
-    title: "Associate Generative AI Focused Developer",
-    name: "Davies Group",
-    dateRange: "May 2025 - Present",
-    techStack: "AWS,Python,Typescript,Azure,Terraform,Bedrock", 
-    summaryPoints: "Developed generative AI applications leveraging AWS, Python, and TypeScript with Bedrock for LLM integration and Terraform for infrastructure management. Built full-stack solutions utilizing agentic AI systems and knowledge graphs to automate decision-making and integrate structured/unstructured data. Collaborated with senior developers and architects on coding, debugging, and testing to enhance application functionality and seamless AI integration."
+interface TimelineItem {
+  timelineType: 'work' | 'education';
+  title: string;
+  name: string;
+  location: string;
+  dateRange: string;
+  techStack?: string;
+  bullets: string[];
+}
+
+// Content from the portfolio brief. Roles newest first, then degrees.
+const timeLineData: TimelineItem[] = [
+  {
+    timelineType: 'work',
+    title: 'Associate Developer',
+    name: 'Davies Ember Inc.',
+    location: 'Halifax, Nova Scotia',
+    dateRange: 'May 2025 – Present',
+    bullets: [
+      'Built the rules engine: a declarative YAML engine that applies business and carrier rules and records a reason event for each match.',
+      'Owned the Home Health Agency invoice flow end to end, from requirements to production rollout on Azure.',
+      'Built the React and TypeScript reviewer portal and about 20 Python APIs on Azure Functions, with role-based access for admins, supervisors and examiners.'
+    ]
   },
   {
-    timelineType: "work",
-    title: "Full Stack Developer",
-    name: "Graphite Innovation & Technology",
-    dateRange: "Jan 2024 - Mar 2025",
-    techStack: "React.js, Express.js, AWS, PostgreSQL, MySQL, Python, Vercel",
-    summaryPoints: "Developed a company-wide dashboard for real-time data visualization using React.js and Express.js, hosted on AWS Cloud. Performed vessel analysis with Python scripts for data cleaning and analysis. Managed relational databases with optimized queries and automated data workflows."
+    timelineType: 'work',
+    title: 'Full Stack Developer',
+    name: 'Graphite Innovation & Technology',
+    location: 'Dartmouth, Nova Scotia',
+    dateRange: 'Jan 2024 – Mar 2025',
+    bullets: [
+      'Built a company-wide dashboard with React.js and Express.js on AWS, giving teams real-time visibility into coated vessels.',
+      'Wrote Python scripts to clean, process and analyse vessel data.',
+      'Owned the SQL data layer: complex queries, performance tuning and data integrity.'
+    ]
   },
   {
-    timelineType: "education",
-    name: "Dalhousie University",
-    title: "Master of Applied Computer Science (GPA: 3.78/4.30)",
-    dateRange: "Jan 2023 - Apr 2024",
-    summaryPoints: "Coursework: Advanced Topics in Software Development, Data Management Warehousing & Management, Advanced Topics in Cloud Computing, Serverless Computing, UI/UX, Human-Computer Interaction."
+    timelineType: 'work',
+    title: 'Associate Software Engineer',
+    name: 'Accenture Solutions Pvt. Ltd.',
+    location: 'Bangalore, India',
+    dateRange: 'Nov 2021 – Sep 2022',
+    bullets: [
+      'Developed and tested Java features in an agile team and delivered to project timelines.',
+      'Passed all required technical assessments.',
+      'Worked with cross-functional teams to deliver solutions on schedule.'
+    ]
   },
   {
-    timelineType: "work",
-    title: "Associate Software Engineer",
-    name: "Accenture Solutions Pvt. Ltd.",
-    dateRange: "Nov 2021 - Sep 2022",
-    techStack: "Java,MySQL",
-    summaryPoints: "Contributed to project tasks using Java programming. Collaborated with cross-functional teams in an agile environment to deliver high-quality solutions. Gained experience in agile methodologies and best practices for software development."
+    timelineType: 'work',
+    title: 'Intern',
+    name: 'Suven Consultants & Technology Pvt. Ltd.',
+    location: 'Ahmedabad, India',
+    dateRange: 'Sep 2020 – Nov 2020',
+    bullets: [
+      'Designed and built chatbots with Dialogflow.',
+      'Developed and deployed a chatbot project.',
+      'Integrated the chatbot with Facebook Messenger.'
+    ]
   },
   {
-    timelineType: "work",
-    title: "Intern",
-    name: "Suven Consultants & Technology Pvt. Ltd.",
-    dateRange: "Sep 2020 - Nov 2020",
-    techStack: "Dialogflow",
-    summaryPoints: "Designed and deployed a chatbot using Dialogflow, enhancing user interactions and automating processes. Integrated the chatbot with Facebook Messenger to expand accessibility."
+    timelineType: 'education',
+    name: 'Dalhousie University',
+    title: 'Master of Applied Computer Science',
+    location: 'Halifax, Nova Scotia',
+    dateRange: 'Jan 2023 – Apr 2024',
+    bullets: ['GPA 3.78/4.30']
   },
   {
-    timelineType: "education",
-    name: "Indus University",
-    title: "Bachelor of Computer Engineering (CGPA: 9.54/10.00)",
-    dateRange: "Aug 2017 - Aug 2021",
-    summaryPoints: "Coursework: Data Structures, Object-Oriented Programming, Software Engineering, Operating Systems, Computer Networks, Web Development, Database Management System, Data Analysis."
+    timelineType: 'education',
+    name: 'Indus University',
+    title: 'Bachelor of Computer Engineering',
+    location: 'Ahmedabad, India',
+    dateRange: 'Aug 2017 – June 2021',
+    bullets: ['CGPA 9.54/10.00']
   }
 ];
 
@@ -60,8 +89,8 @@ const WorkExperience: React.FC = () => {
 
   return (
     <>
-      <div className="timeline-container">
-        <h2 className="timeline-title">📅 Work Experience & Education Timeline</h2>
+      <div className="timeline-container page-enter">
+        <h1 className="timeline-title">📅 Work Experience & Education Timeline</h1>
       </div>
       <VerticalTimeline>
         {timeLineData.map((item, index) => (
@@ -95,20 +124,17 @@ const WorkExperience: React.FC = () => {
             }
             icon={item.timelineType === "work" ? <WorkIcon /> : <SchoolIcon />}
           >
-            {item.timelineType === "work" ? (
-              <div style={{ color: 'black' }}>
-                <h3 className="vertical-timeline-element-title">{item.title}</h3>
-                <h4 className="vertical-timeline-element-subtitle">{item.name}</h4>
-                <p className="vertical-timeline-element-tech">🔧 {item.techStack}</p>
-                <p>{item.summaryPoints}</p>
-              </div>
-            ) : (
-              <div style={{ color: 'black' }}>
-                <h3 className="vertical-timeline-element-title">{item.name}</h3>
-                <h4 className="vertical-timeline-element-subtitle">{item.title}</h4>
-                <p>{item.summaryPoints}</p>
-              </div>
-            )}
+            <div style={{ color: 'black' }}>
+              <h3 className="vertical-timeline-element-title">{item.title}</h3>
+              <h4 className="vertical-timeline-element-subtitle">{item.name}</h4>
+              <p className="vertical-timeline-element-location">{item.location}</p>
+              {item.techStack && <p className="vertical-timeline-element-tech">🔧 {item.techStack}</p>}
+              <ul className="vertical-timeline-element-bullets">
+                {item.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
           </VerticalTimelineElement>
         ))}
         <VerticalTimelineElement

@@ -14,7 +14,7 @@
   background-image: linear-gradient(180deg, rgb(0 0 1 / 90%) 10%, transparent 100%);
   padding: 20px;
   z-index: 3;
-  transition: background-color 0.3s ease;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .navbar.scrolled {
@@ -33,7 +33,7 @@
 }
 
 .navbar-logo-text {
-  font-size: 1.875rem; /* Matches the height of the original logo (30px) */
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.875rem);
   font-family: 'Bebas Neue', sans-serif; /* Bold, Netflix-like font */
   font-weight: 700;
   color: #e50914; /* Netflix red */
@@ -56,12 +56,19 @@
 .navbar-links li a {
   color: #fff;
   text-decoration: none;
-  font-size: 1.05rem;
-  transition: color 0.3s;
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .navbar-links li a:hover {
   color: #e50914; /* Netflix red */
+}
+
+.navbar-links li a.active {
+  color: #e50914;
+  border-bottom-color: #e50914;
 }
 
 /* Profile Icon */
@@ -69,9 +76,13 @@
   width: 30px;
   height: 30px;
   border-radius: 15%;
-  transition: transform 0.3s;
+  transition: transform var(--dur-fast) var(--ease-out);
   margin-right: 3rem;
   cursor: pointer;
+}
+
+.profile-icon:hover {
+  transform: scale(1.05);
 }
 
 /* Hide the hamburger and sidebar in desktop view */
@@ -118,7 +129,6 @@
     height: 3px;
     background-color: #fff;
     margin: 4px;
-    transition: 0.3s;
   }
 
   /* Sidebar Overlay */
@@ -150,13 +160,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
     z-index: 4;
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
   }
 
   .sidebar-logo {
@@ -195,6 +199,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .sidebar ul li a.active {
+    color: #e50914;
   }
 
   /* Sidebar adjustments */

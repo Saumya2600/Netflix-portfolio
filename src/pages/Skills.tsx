@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import './Skills.css';
 import { CgCPlusPlus } from "react-icons/cg";
 import { IoLogoHtml5 } from "react-icons/io";
@@ -6,10 +7,11 @@ import { MdCss } from "react-icons/md";
 import { IoLogoJavascript } from "react-icons/io5";
 import { DiRedis } from "react-icons/di";
 import { TbBrandReactNative } from "react-icons/tb";
-import { VscAzure,VscVscode } from "react-icons/vsc";
+import { VscVscode } from "react-icons/vsc";
 import { AiOutlineConsoleSql } from "react-icons/ai";
-import { FaReact, FaPython, FaNode,FaGit,FaAngular,FaNodeJs, FaAws,FaJenkins, FaDocker, FaJava,FaMicrosoft,FaJira } from 'react-icons/fa';
+import { FaReact, FaPython, FaNode,FaGit,FaGitAlt,FaAngular,FaNodeJs, FaAws,FaJenkins, FaDocker, FaJava,FaMicrosoft,FaJira, FaCloud, FaSyncAlt, FaExchangeAlt, FaDatabase, FaBolt, FaNetworkWired, FaFileAlt, FaRobot, FaHdd, FaKey, FaCode, FaProjectDiagram, FaUserShield, FaEye, FaBrain, FaFolderOpen } from 'react-icons/fa';
 import { SiRubyonrails,SiVercel ,SiPostman ,SiMongodb ,SiTypescript ,SiAmazondynamodb , SiPostgresql, SiMysql, SiKubernetes, SiGooglecloud, SiSpringboot, SiPhp, SiNetlify, SiHeroku, SiRabbitmq, SiImessage,SiTableau } from 'react-icons/si';
+import { SPRINGS } from '../motion/tokens';
 
 
 const iconMap: { [key: string]: JSX.Element } = {
@@ -22,6 +24,22 @@ const iconMap: { [key: string]: JSX.Element } = {
   SiSpringboot: <SiSpringboot />,
   FaJira: <FaJira />,
   FaMicrosoft: <FaMicrosoft />,
+  FaCloud: <FaCloud />,
+  FaSyncAlt: <FaSyncAlt />,
+  FaExchangeAlt: <FaExchangeAlt />,
+  FaDatabase: <FaDatabase />,
+  FaBolt: <FaBolt />,
+  FaNetworkWired: <FaNetworkWired />,
+  FaFileAlt: <FaFileAlt />,
+  FaRobot: <FaRobot />,
+  FaHdd: <FaHdd />,
+  FaKey: <FaKey />,
+  FaCode: <FaCode />,
+  FaProjectDiagram: <FaProjectDiagram />,
+  FaUserShield: <FaUserShield />,
+  FaEye: <FaEye />,
+  FaBrain: <FaBrain />,
+  FaFolderOpen: <FaFolderOpen />,
   FaJenkins: <FaJenkins />, 
   VscVscode: <VscVscode />,
   AiOutlineConsoleSql: <AiOutlineConsoleSql />,
@@ -31,12 +49,12 @@ const iconMap: { [key: string]: JSX.Element } = {
   DiRedis: <DiRedis />,
   SiPhp: <SiPhp />,
   SiAmazondynamodb: <SiAmazondynamodb  />,
-  VscAzure: <VscAzure />,
   IoLogoHtml5: <IoLogoHtml5 />,
   MdCss: <MdCss />,
   FaReact: <FaReact />,
   SiPostman: <SiPostman />,
   FaGit: <FaGit  />,
+  FaGitAlt: <FaGitAlt />,
   SiMongodb: <SiMongodb  />,
   SiTypescript: <SiTypescript  />,
   FaAws: <FaAws />,
@@ -86,6 +104,116 @@ const skillsData = [
     description: "Proficient with object-oriented programming and system-level development.",
     icon: "CgCPlusPlus" // Using Java icon as a placeholder; you can add a C++ icon
   },
+  // Azure
+  {
+    category: "Azure",
+    name: "Azure Functions",
+    description: "Serverless compute that runs the Python APIs on Azure.",
+    icon: "FaCloud"
+  },
+  {
+    category: "Azure",
+    name: "Durable Functions",
+    description: "Runs long invoice workflows as orchestrations on Azure.",
+    icon: "FaSyncAlt"
+  },
+  {
+    category: "Azure",
+    name: "Cosmos DB",
+    description: "NoSQL database for the payment automation platform.",
+    icon: "FaDatabase"
+  },
+  {
+    category: "Azure",
+    name: "Service Bus",
+    description: "Message broker for reliable messaging between services.",
+    icon: "FaExchangeAlt"
+  },
+  {
+    category: "Azure",
+    name: "Event Grid",
+    description: "Event routing so services react when something happens.",
+    icon: "FaBolt"
+  },
+  {
+    category: "Azure",
+    name: "API Management",
+    description: "Gateway to publish, secure and monitor the APIs.",
+    icon: "FaNetworkWired"
+  },
+  {
+    category: "Azure",
+    name: "Document Intelligence",
+    description: "Reads text and tables from invoices and verification forms.",
+    icon: "FaFileAlt"
+  },
+  {
+    category: "Azure",
+    name: "Azure OpenAI",
+    description: "Runs OpenAI models such as GPT-4.1 inside Azure.",
+    icon: "FaRobot"
+  },
+  {
+    category: "Azure",
+    name: "Blob Storage",
+    description: "Object storage for documents and files on Azure.",
+    icon: "FaHdd"
+  },
+  {
+    category: "Azure",
+    name: "Entra ID",
+    description: "Identity service for sign-in and role-based access.",
+    icon: "FaKey"
+  },
+  // AWS
+  {
+    category: "AWS",
+    name: "Lambda",
+    description: "Serverless compute that runs the Python services.",
+    icon: "FaCode"
+  },
+  {
+    category: "AWS",
+    name: "API Gateway",
+    description: "Front door for the serverless APIs.",
+    icon: "FaNetworkWired"
+  },
+  {
+    category: "AWS",
+    name: "DynamoDB",
+    description: "NoSQL database for the serverless applications.",
+    icon: "FaDatabase"
+  },
+  {
+    category: "AWS",
+    name: "S3",
+    description: "Object storage for files, images and data.",
+    icon: "FaFolderOpen"
+  },
+  {
+    category: "AWS",
+    name: "Bedrock",
+    description: "Managed access to foundation models for the AI features.",
+    icon: "FaBrain"
+  },
+  {
+    category: "AWS",
+    name: "Step Functions",
+    description: "Orchestrates multi-step serverless workflows.",
+    icon: "FaProjectDiagram"
+  },
+  {
+    category: "AWS",
+    name: "Cognito",
+    description: "Handles sign-in and user access for the serverless apps.",
+    icon: "FaUserShield"
+  },
+  {
+    category: "AWS",
+    name: "Rekognition",
+    description: "Image analysis for the mask detection pipeline.",
+    icon: "FaEye"
+  },
   // Web & App Development
   {
     category: "Web & App Development",
@@ -97,7 +225,7 @@ const skillsData = [
     category: "Web & App Development",
     name: "React Native",
     description: "Developed cross-platform mobile applications.",
-    icon: "FaReTbBrandReactNative"
+    icon: "TbBrandReactNative"
   },
   {
     category: "Web & App Development",
@@ -138,21 +266,9 @@ const skillsData = [
   // Cloud & DevOps
   {
     category: "Cloud & DevOps",
-    name: "AWS",
-    description: "Deployed applications using S3, Lambda, Rekognition, and more.",
-    icon: "FaAws"
-  },
-  {
-    category: "Cloud & DevOps",
     name: "Google Cloud",
     description: "Familiar with cloud functions and infrastructure.",
     icon: "SiGooglecloud"
-  },
-  {
-    category: "Cloud & DevOps",
-    name: "Azure",
-    description: "Explored cloud services for application deployment.",
-    icon: "VscAzure" // Note: FaMicrosoft isn't in iconMap, but you can add it
   },
   {
     category: "Cloud & DevOps",
@@ -270,23 +386,24 @@ const Skills: React.FC = () => {
   }, {});
 
   return (
-    <div className="skills-container">
+    <div className="skills-container page-enter">
+      <h1 className="skills-title">Skills</h1>
       {Object.keys(skillsByCategory).map((category, index) => (
         <div key={index} className="skill-category">
           <h3 className="category-title">{category}</h3>
           <div className="skills-grid">
             {skillsByCategory[category].map((skill: any, idx: number) => (
-              <div key={idx} className="skill-card">
+              <motion.div
+                key={idx}
+                className="skill-card"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={SPRINGS.base}
+              >
                 <div className="icon">{iconMap[skill.icon] || <FaReact />}</div>
-                <h3 className="skill-name">
-                  {skill.name.split('').map((letter: any, i: number) => (
-                    <span key={i} className="letter" style={{ animationDelay: `${i * 0.05}s` }}>
-                      {letter}
-                    </span>
-                  ))}
-                </h3>
+                <h3 className="skill-name">{skill.name}</h3>
                 <p className="skill-description">{skill.description}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import './Reading.css';
+import { SPRINGS } from '../motion/tokens';
 import alchemist from '../images/alchemist.jpg';
 import ric from '../images/rich_dad_poor_dad.jpg';
 import kill from '../images/kill.png';
@@ -64,17 +66,21 @@ const books = [
 ];
 
 const Reading: React.FC = () => {
-  console.log('Books array:', books);
-
   return (
-    <div className="reading-container">
-      <h2 className="reading-title">📚 Books That Shaped My Journey</h2>
+    <div className="reading-container page-enter">
+      <h1 className="reading-title">📚 Books That Shaped My Journey</h1>
       <p className="reading-intro">These books have influenced my perspectives, motivation, and self-growth.</p>
       <div className="books-grid">
         {books.length > 0 ? (
           books.map((book, index) => (
-            <div key={index} className="book-card" style={{ '--delay': `${index * 0.1}s` } as React.CSSProperties}>
-              <img src={book.imgSrc} alt={book.title} className="book-cover" onError={() => console.log(`Failed to load image for ${book.title}`)} />
+            <motion.div
+              key={index}
+              className="book-card"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRINGS.base}
+            >
+              <img src={book.imgSrc} alt={book.title} className="book-cover" loading="lazy" decoding="async" />
               <div className="book-info">
                 <h3 className="book-title" lang={book.lang || "en"}>
                   {book.title}
@@ -82,7 +88,7 @@ const Reading: React.FC = () => {
                 <h4 className="book-author">{book.author}</h4>
                 <p className="book-description">{book.description}</p>
               </div>
-            </div>
+            </motion.div>
           ))
         ) : (
           <p>No books available.</p>

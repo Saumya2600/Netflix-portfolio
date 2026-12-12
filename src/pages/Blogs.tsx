@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import './Blogs.css';
+import { SPRINGS } from '../motion/tokens';
 
 const blogsData = [
   {
@@ -36,20 +38,26 @@ const blogsData = [
 
 const Blogs: React.FC = () => {
   return (
-    <div className="blogs-container">
+    <div className="blogs-container page-enter">
       <h1 className="blogs-title">📝 Blogs That Inspire Me</h1>
       <p className="blogs-intro">A collection of insightful articles on React-globe, generative AI, and WebAssembly with React that I find inspiring.</p>
       <div className="blogs-list">
         {blogsData.length > 0 ? (
           blogsData.map((blog, index) => (
-            <div key={index} className="blog-card" style={{ '--delay': `${index * 0.1}s` } as React.CSSProperties}>
+            <motion.div
+              key={index}
+              className="blog-card"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRINGS.base}
+            >
               <h2 className="blog-title">{blog.title}</h2>
               <p className="blog-platform">{blog.platform}</p>
               <a href={blog.link} target="_blank" rel="noopener noreferrer" className="blog-link">
                 Read More
               </a>
               <p className="blog-description">{blog.description}</p>
-            </div>
+            </motion.div>
           ))
         ) : (
           <p>No blogs available.</p>

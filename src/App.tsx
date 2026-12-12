@@ -1,5 +1,5 @@
-import React, { Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import NetflixTitle from './NetflixTitle';
 import Layout from './Layout';
 
@@ -14,11 +14,24 @@ const Reading = React.lazy(() => import('./pages/Reading'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Certifications = React.lazy(() => import('./pages/Certifications'));
 
+// Start each page at the top.
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 const App: React.FC = () => {
   return (
     <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: '#e50914', fontSize: '24px', fontWeight: 'bold' }}>Loading...</div>}>
+      <ScrollToTop />
       <Routes>
-        <Route path="/" element={<NetflixTitle />} />
+        <Route path="/" element={<Navigate to="/profile/saumya" replace />} />
+        <Route path="/intro" element={<NetflixTitle />} />
         <Route path="/browse" element={<Browse />} />
         <Route path="/profile/:profileName" element={<Layout><ProfilePage /></Layout>} />
         {/* <Route path="/work-permit" element={<Layout><WorkPermit /></Layout>} /> */}

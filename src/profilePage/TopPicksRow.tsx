@@ -1,6 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import './TopPicksRow.css';
+import SpringRow from '../components/SpringRow';
+import { SPRINGS } from '../motion/tokens';
 import { 
   FaCode, 
   FaBriefcase, 
@@ -63,14 +66,17 @@ const TopPicksRow: React.FC<TopPicksRowProps> = ({ profile }) => {
 
   return (
     <div className="top-picks-row">
-      <h2 className="row-title">Today's Top Picks for {profile}</h2>
-      <div className="card-row">
+      <h2 className="row-title">Featured work</h2>
+      <SpringRow>
         {topPicks.map((pick, index) => (
-          <div 
-            key={index} 
-            className="pick-card" 
+          <motion.button
+            type="button"
+            key={index}
+            className="pick-card"
             onClick={() => navigate(pick.route)}
-            style={{ animationDelay: `${index * 0.2}s` }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={SPRINGS.base}
           >
             <img src={pick.imgSrc} alt={pick.title} className="pick-image" />
             <div className="overlay">
@@ -78,9 +84,9 @@ const TopPicksRow: React.FC<TopPicksRowProps> = ({ profile }) => {
                 {pick.icon} {pick.title}
               </div>
             </div>
-          </div>
+          </motion.button>
         ))}
-      </div>
+      </SpringRow>
     </div>
   );
 };

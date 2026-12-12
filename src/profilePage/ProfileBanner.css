@@ -13,6 +13,7 @@
   padding: 40px 20px 20px 20px;
 }
 
+/* Dark layer so the banner text stays readable on the video. */
 .profile-banner::before {
   content: "";
   position: absolute;
@@ -20,6 +21,13 @@
   left: 0;
   height: 100%;
   width: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.75) 45%,
+    rgba(0, 0, 0, 0.35) 75%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
 }
 
 .banner-content {
@@ -34,20 +42,63 @@
 }
 
 .banner-headline {
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   margin-bottom: 10px;
 }
 
+.banner-tagline {
+  font-size: clamp(1.05rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  color: #f5f5f5;
+  max-width: 60ch;
+  margin: 0 0 16px;
+}
+
+.banner-experience {
+  display: inline-block;
+  margin: 0 0 8px;
+  font-size: clamp(0.85rem, 0.83rem + 0.15vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e50914;
+}
+
 .banner-description {
-  font-size: 1rem;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  font-weight: 400;
   margin-bottom: 20px;
-  font-size: 14px;
+  max-width: 65ch;
+}
+
+.banner-description p {
+  margin: 0 0 0.75em;
 }
 
 .banner-buttons {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.banner-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: clamp(0.9rem, 0.88rem + 0.1vw, 0.95rem);
+  font-weight: 500;
+}
+
+.banner-links a {
+  color: #b3b3b3;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.banner-links a:hover {
+  color: #f5f5f5;
+  text-decoration: underline;
 }
 
 .banner-button {
@@ -59,7 +110,7 @@
   font-weight: bold;
   color: #fff;
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .play-button {
@@ -86,13 +137,17 @@
   }
 
   .banner-headline {
-    font-size: 2rem;
-    margin-top: 10rem;
+    font-size: clamp(1.6rem, 1.3rem + 2vw, 2rem);
+    margin-top: 6rem;
+  }
+
+  .banner-tagline {
+    font-size: 18px;
   }
 
   .banner-description {
     line-height: 1.5;
-    font-size: 12px;
+    font-size: 17px;
   }
 
   /* Button adjustments */
