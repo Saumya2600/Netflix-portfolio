@@ -49,6 +49,18 @@
   margin-bottom: 0.4em;
 }
 
+/* Dates sit inside the card, so they never overlap the card text. */
+.vertical-timeline-element .vertical-timeline-element-date {
+  display: none !important;
+}
+
+.vertical-timeline-element-dates {
+  font-size: clamp(0.85rem, 0.83rem + 0.1vw, 0.92rem);
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0 0 0.4em;
+}
+
 /* Fix date text color on smaller screens for light cards */
 @media only screen and (max-width: 1169px) {
   .date-light-bg {

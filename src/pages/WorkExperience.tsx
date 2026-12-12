@@ -16,7 +16,7 @@ interface TimelineItem {
   bullets: string[];
 }
 
-// Content from the portfolio brief. Roles newest first, then degrees.
+// Content from the portfolio brief. Newest first, work and education mixed by start date.
 const timeLineData: TimelineItem[] = [
   {
     timelineType: 'work',
@@ -43,6 +43,14 @@ const timeLineData: TimelineItem[] = [
     ]
   },
   {
+    timelineType: 'education',
+    name: 'Dalhousie University',
+    title: 'Master of Applied Computer Science',
+    location: 'Halifax, Nova Scotia',
+    dateRange: 'Jan 2023 – Apr 2024',
+    bullets: ['GPA 3.78/4.30']
+  },
+  {
     timelineType: 'work',
     title: 'Associate Software Engineer',
     name: 'Accenture Solutions Pvt. Ltd.',
@@ -65,14 +73,6 @@ const timeLineData: TimelineItem[] = [
       'Developed and deployed a chatbot project.',
       'Integrated the chatbot with Facebook Messenger.'
     ]
-  },
-  {
-    timelineType: 'education',
-    name: 'Dalhousie University',
-    title: 'Master of Applied Computer Science',
-    location: 'Halifax, Nova Scotia',
-    dateRange: 'Jan 2023 – Apr 2024',
-    bullets: ['GPA 3.78/4.30']
   },
   {
     timelineType: 'education',
@@ -127,6 +127,7 @@ const WorkExperience: React.FC = () => {
             <div style={{ color: 'black' }}>
               <h3 className="vertical-timeline-element-title">{item.title}</h3>
               <h4 className="vertical-timeline-element-subtitle">{item.name}</h4>
+              <p className="vertical-timeline-element-dates">{item.dateRange}</p>
               <p className="vertical-timeline-element-location">{item.location}</p>
               {item.techStack && <p className="vertical-timeline-element-tech">🔧 {item.techStack}</p>}
               <ul className="vertical-timeline-element-bullets">

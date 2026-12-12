@@ -54,16 +54,6 @@
   margin: 0 0 16px;
 }
 
-.banner-experience {
-  display: inline-block;
-  margin: 0 0 8px;
-  font-size: clamp(0.85rem, 0.83rem + 0.15vw, 0.95rem);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #e50914;
-}
-
 .banner-description {
   font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
   font-weight: 400;

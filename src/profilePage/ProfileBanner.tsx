@@ -6,8 +6,7 @@ import MoreInfoButton from '../components/MoreInfoButton';
 // Content from the portfolio brief
 const bannerData = {
   name: "Saumya Shah",
-  experience: "3+ years of experience",
-  headline: "Software engineer who takes AI automation from ambiguous business problems to production on Azure and AWS.",
+  headline: "Software engineer with more than 3 years of experience, taking AI automation from ambiguous business problems to production on Azure and AWS.",
   bio: [
     "I am a software engineer based in Halifax, Nova Scotia. I build AI document processing systems for insurance claims work on Azure and AWS, and I work directly with the people who use them.",
     "Before that I built data dashboards, and I hold a Master of Applied Computer Science from Dalhousie University."
@@ -30,7 +29,6 @@ const ProfileBanner: React.FC = () => {
   return (
     <div className="profile-banner">
       <div className="banner-content">
-        <p className="banner-experience">{bannerData.experience}</p>
         <h1 className="banner-headline" id='headline'>{bannerData.name}</h1>
         <p className="banner-tagline">{bannerData.headline}</p>
 
