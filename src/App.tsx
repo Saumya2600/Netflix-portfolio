@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import NetflixTitle from './NetflixTitle';
 import Layout from './Layout';
 
@@ -28,6 +29,7 @@ const ScrollToTop: React.FC = () => {
 const App: React.FC = () => {
   return (
     <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: '#e50914', fontSize: '24px', fontWeight: 'bold' }}>Loading...</div>}>
+      <Analytics />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Navigate to="/profile/saumya" replace />} />
