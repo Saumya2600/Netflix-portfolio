@@ -12,6 +12,7 @@ import autoSqImage from '../images/startups.png';
 import schemaAutomapperImage from '../images/mystartupequity.png';
 import maskWatchImage from '../images/avataar.png';
 import tradingBotImage from '../images/stock-bot-dashboard.png';
+import marketResearchAgentImage from '../images/market-research-agent.svg';
 
 // Create a type-safe tech icons mapping
 const techIcons: Record<string, React.ComponentType> = {
@@ -103,6 +104,11 @@ const projects: Project[] = [
     description: "An Azure platform that reads insurance invoices and verification forms, validates them and applies business rules.",
     techUsed: "Python, Azure Durable Functions, Azure Document Intelligence, GPT-4.1, Cosmos DB, Service Bus, Event Grid, API Management, Terraform, React 19, TypeScript",
     result: "The Home Health Agency invoice flow is live in production.",
+    points: [
+      "Event-driven, configuration-driven architecture with a fixed decision order: Fallout, Human Review, Mandatory Review, Pay.",
+      "Confidence scoring sends only the exceptions to a person, and every decision keeps an auditable reason event.",
+      "Infrastructure as code, automated tests and per-document cost tracking on Azure."
+    ],
     image: { url: paymentAutomationImage }
   },
   {
@@ -112,26 +118,56 @@ const projects: Project[] = [
     techUsed: "Python · FastAPI · React 19 · Alpaca API · Google Gemini · Supabase · GitHub Actions",
     points: [
       "Runs at $0 per month on free infrastructure, with a three-step data fallback so the dashboard never goes blank.",
-      "Every AI-written price is clamped to real market data, with an arithmetic fallback, so no invented number can reach an order."
+      "Every AI-written price is clamped to real market data, with an arithmetic fallback, so no invented number can reach an order.",
+      "The bot API has POST /ask: a read-only explainer that answers questions through the public MCP server and has no order tools.",
+      "The check_risk risk view uses the bot's regime limits."
     ],
     image: { url: tradingBotImage }
   },
   {
+    title: "Sam's Market Research Agent",
+    tag: "Side project",
+    description: "A free, read-only stock research MCP server, live at market-brief-agent.onrender.com/mcp.",
+    techUsed: "MCP server, Render",
+    points: [
+      "Exposes 11 read-only tools, including the new check_risk tool.",
+      "Listed in the Official MCP Registry as version 1.1.0, and on mcpservers.org.",
+      "Kept awake by UptimeRobot."
+    ],
+    image: { url: marketResearchAgentImage }
+  },
+  {
     title: "AutoSQ",
     description: "A serverless AWS tool that answers security questionnaires with retrieval-augmented AI.",
-    techUsed: "AWS Lambda, API Gateway, DynamoDB, S3, Amazon Bedrock, Python, React 19, TypeScript, Terraform",
+    techUsed: "AWS Lambda, API Gateway, DynamoDB, S3, Amazon Bedrock, Python, React 19, TypeScript, Tailwind CSS, Terraform",
+    points: [
+      "Amazon Bedrock with Claude 3.5 Sonnet and Claude 3 Haiku, a Knowledge Base RAG flow and a confidence score on each answer.",
+      "Questions shard across models in parallel, with top-K retrieval, batching, timeout guards and fallbacks for Bedrock outages.",
+      "A pandas pipeline reads messy Excel, CSV and PDF questionnaires, detects question columns with header scoring and pattern heuristics.",
+      "React 19 and TypeScript frontend behind Azure AD SSO, plus reusable Terraform modules and GitHub Actions CI/CD with OIDC."
+    ],
     image: { url: autoSqImage }
   },
   {
     title: "Schema Automapper",
     description: "A serverless app that maps insurance source schemas to a standard target model, with human review of each match.",
     techUsed: "React 19, TypeScript, AWS Lambda, Step Functions, DynamoDB, Cognito, Amazon Bedrock, Terraform",
+    points: [
+      "Reviewers approve or reject each AI-suggested mapping with notes, guided by a confidence score.",
+      "Event-driven pipeline: S3 upload, Lambda parsing of multi-format CSVs, DynamoDB and Step Functions.",
+      "React 19 and TypeScript app with Cognito auth, drag-and-drop upload, an editable schema grid, a mapping wizard and live job progress with retry.",
+      "Company-domain sign-up only, encrypted buckets and least-privilege IAM. The approach started as a PySpark and Azure OpenAI prototype scored with Levenshtein and an LLM as judge."
+    ],
     image: { url: schemaAutomapperImage }
   },
   {
     title: "Vessel Tracking & Sustainability Dashboard",
     description: "A dashboard that tracks coated vessels and calculates the CO2 saved.",
     techUsed: "React.js, Express.js, SQL, AWS S3, Vercel",
+    points: [
+      "Python scripts clean, process and analyse raw vessel data before it reaches the dashboard.",
+      "Automated data workflows, so teams see new vessel data without manual updates."
+    ],
     image: { url: vesselTrackingImage }
   },
   {

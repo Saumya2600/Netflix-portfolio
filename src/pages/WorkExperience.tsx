@@ -20,26 +20,30 @@ interface TimelineItem {
 const timeLineData: TimelineItem[] = [
   {
     timelineType: 'work',
-    title: 'Associate Developer',
+    title: 'Gen AI Associate Developer',
     name: 'Davies Ember Inc.',
     location: 'Halifax, Nova Scotia',
     dateRange: 'May 2025 – Present',
     bullets: [
-      'Built the rules engine: a declarative YAML engine that applies business and carrier rules and records a reason event for each match.',
-      'Owned the Home Health Agency invoice flow end to end, from requirements to production rollout on Azure.',
-      'Built the React and TypeScript reviewer portal and about 20 Python APIs on Azure Functions, with role-based access for admins, supervisors and examiners.'
+      'Work on an AI document processing platform for Life and Health insurance payment review: it reads invoices and verification forms, extracts and validates the data, applies business and carrier rules, and routes each case to automated payment, human review or exception handling.',
+      'Built the reviewer experience: a React and TypeScript portal and Python APIs with claim search, review breakdowns, case assignment, operational analytics and role-based access behind enterprise SSO.',
+      'Work on the production Azure architecture: event-driven ingestion, durable workflow orchestration, retries, failure handling and parallel processing.',
+      'Delivered the Home Health Agency invoice payment type from requirements to production, and made the pipeline configuration-driven so new payment types onboard without new code.',
+      'Built review tooling where examiners correct outcomes and manage coverage and categorisation rules, with version history and rollback.',
+      'Partner with business users and senior stakeholders in weekly feedback sessions, and turn their input into workflow changes. Contribute to infrastructure as code, CI/CD across dev, test and prod, monitoring, alerts and per-document cost tracking.'
     ]
   },
   {
     timelineType: 'work',
-    title: 'Full Stack Developer',
+    title: 'Data Integration Specialist',
     name: 'Graphite Innovation & Technology',
     location: 'Dartmouth, Nova Scotia',
     dateRange: 'Jan 2024 – Mar 2025',
     bullets: [
-      'Built a company-wide dashboard with React.js and Express.js on AWS, giving teams real-time visibility into coated vessels.',
-      'Wrote Python scripts to clean, process and analyse vessel data.',
-      'Owned the SQL data layer: complex queries, performance tuning and data integrity.'
+      'Scoped, built and deployed a company-wide analytics dashboard with React.js, Express.js and AWS, so teams see vessel data in real time.',
+      'Wrote Python scripts to clean, process and analyse raw vessel data, which improved data accuracy and operational efficiency.',
+      'Owned the SQL data layer: complex queries, performance tuning and data integrity.',
+      'Automated data workflows to cut manual effort.'
     ]
   },
   {
@@ -48,7 +52,10 @@ const timeLineData: TimelineItem[] = [
     title: 'Master of Applied Computer Science',
     location: 'Halifax, Nova Scotia',
     dateRange: 'Jan 2023 – Apr 2024',
-    bullets: ['GPA 3.78/4.30']
+    bullets: [
+      'GPA 3.78/4.30',
+      'Coursework: Advanced Cloud Computing, Serverless Computing, Data Management and Warehousing, Human Computer Interaction and UX.'
+    ]
   },
   {
     timelineType: 'work',
@@ -80,7 +87,10 @@ const timeLineData: TimelineItem[] = [
     title: 'Bachelor of Computer Engineering',
     location: 'Ahmedabad, India',
     dateRange: 'Aug 2017 – June 2021',
-    bullets: ['CGPA 9.54/10.00']
+    bullets: [
+      'CGPA 9.54/10.00',
+      'Coursework: Data Structures, Object Oriented Programming, Software Engineering, Database Management, Web Development and Data Analysis.'
+    ]
   }
 ];
 

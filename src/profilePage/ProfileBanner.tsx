@@ -12,9 +12,7 @@ const bannerData = {
     "Before that I built data dashboards, and I hold a Master of Applied Computer Science from Dalhousie University."
   ],
   resumeLink: { url: "https://drive.google.com/file/d/1UZ4VzHw8aFEtw0rj-faE1V6ITxIbwd-8/view?usp=drive_link" },
-  linkedinLink: "https://www.linkedin.com/in/saum26/",
-  githubLink: "https://github.com/Saumya2600",
-  email: "shahsaumya261@gmail.com"
+  linkedinLink: "https://www.linkedin.com/in/saum26/"
 };
 
 const ProfileBanner: React.FC = () => {
@@ -43,10 +41,6 @@ const ProfileBanner: React.FC = () => {
           <MoreInfoButton onClick={handleLinkedinClick} label="LinkedIn" />
         </div>
 
-        <div className="banner-links">
-          <a href={`mailto:${bannerData.email}`}>{bannerData.email}</a>
-          <a href={bannerData.githubLink} target="_blank" rel="noopener noreferrer">github.com/Saumya2600</a>
-        </div>
       </div>
     </div>
   );

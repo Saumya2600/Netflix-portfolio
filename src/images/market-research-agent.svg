@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Sam's Market Research Agent">
+  <rect width="640" height="360" fill="#0d1117"/>
+  <rect x="0" y="0" width="640" height="44" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#e50914"/>
+  <circle cx="44" cy="22" r="6" fill="#3b3b3b"/>
+  <circle cx="64" cy="22" r="6" fill="#3b3b3b"/>
+  <text x="86" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8b949e">market-brief-agent.onrender.com/mcp</text>
+  <text x="32" y="96" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#f5f5f5">Market Research Agent</text>
+  <text x="32" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#b3b3b3">A free, read-only stock research MCP server.</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">
+    <rect x="32" y="160" width="132" height="36" rx="8" fill="#161b22" stroke="#2d333b"/>
+    <text x="48" y="183" fill="#e6edf3">check_risk</text>
+    <rect x="176" y="160" width="132" height="36" rx="8" fill="#161b22" stroke="#2d333b"/>
+    <text x="192" y="183" fill="#e6edf3">read-only</text>
+    <rect x="320" y="160" width="122" height="36" rx="8" fill="#161b22" stroke="#2d333b"/>
+    <text x="336" y="183" fill="#e6edf3">v1.1.0</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">
+    <text x="32" y="238">11 read-only tools</text>
+    <text x="32" y="266">Official MCP Registry</text>
+    <text x="32" y="294">Listed on mcpservers.org</text>
+    <text x="32" y="322">Kept awake by UptimeRobot</text>
+  </g>
+  <g stroke="#e50914" stroke-width="3" fill="none">
+    <polyline points="430,300 458,274 486,286 514,246 542,258 570,222 608,206"/>
+  </g>
+  <circle cx="608" cy="206" r="5" fill="#e50914"/>
+</svg>
