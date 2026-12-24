@@ -127,12 +127,13 @@ const projects: Project[] = [
   {
     title: "Sam's Market Research Agent",
     tag: "Side project",
-    description: "A free, read-only stock research MCP server, live at market-brief-agent.onrender.com/mcp.",
+    description: "A free, read-only stock research MCP server, live at market-brief-agent.onrender.com/mcp. The data comes from free Alpaca and Yahoo Finance.",
     techUsed: "MCP server, Render",
     points: [
-      "Exposes 11 read-only tools, including the new check_risk tool.",
-      "Listed in the Official MCP Registry as version 1.1.0, and on mcpservers.org.",
-      "Kept awake by UptimeRobot."
+      "Exposes 11 read-only tools: market regime, quotes, news, top movers, ticker compare, fundamentals, technicals, sector ranking, a research brief, a watchlist snapshot and check_risk.",
+      "get_research_brief returns one stock in one call: regime, price snapshot, fundamentals, technicals, recent news and a data score from 0 to 100. The score is not a prediction or a buy signal.",
+      "check_risk returns a read-only risk view for 2 to 10 stocks in one call: sector exposure, high and low price correlations, ATR volatility, distance from the 200-day average and the current regime limits.",
+      "Listed in the Official MCP Registry as version 1.1.0, and on mcpservers.org. Kept awake by UptimeRobot."
     ],
     image: { url: marketResearchAgentImage }
   },
