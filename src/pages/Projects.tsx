@@ -94,6 +94,7 @@ interface Project {
   result?: string;
   points?: string[];
   tag?: string;
+  repo?: string;
   image: { url: string };
 }
 
@@ -114,6 +115,7 @@ const projects: Project[] = [
   {
     title: "Sam's Stock Research Bot",
     tag: "Side project",
+    repo: "https://github.com/Saumya2600/Stock-Trading-Bot",
     description: "Scans the US market from five signal sources, grades each candidate with an AI model, and places qualifying trades on an Alpaca paper account. Every decision, and every rejection, shows in a dashboard with its reason.",
     techUsed: "Python · FastAPI · React 19 · Alpaca API · Google Gemini · Supabase · GitHub Actions",
     points: [
@@ -127,6 +129,7 @@ const projects: Project[] = [
   {
     title: "Sam's Market Research Agent",
     tag: "Side project",
+    repo: "https://github.com/Saumya2600/market-brief-agent",
     description: "A free, read-only stock research MCP server, live at market-brief-agent.onrender.com/mcp. The data comes from free Alpaca and Yahoo Finance.",
     techUsed: "MCP server, Render",
     points: [
@@ -216,6 +219,19 @@ const Projects: React.FC = () => {
                   </span>
                 ))}
               </div>
+              {project.repo && (
+                <div className="project-links">
+                  <a
+                    className="project-link"
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} code on GitHub in a new tab`}
+                  >
+                    <FaGithub aria-hidden="true" /> View code on GitHub
+                  </a>
+                </div>
+              )}
             </div>
           </motion.div>
         ))}

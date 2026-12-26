@@ -4,6 +4,7 @@ import './ProfilePage.css';
 
 import ProfileBanner from './ProfileBanner';
 import HighlightsRow from './HighlightsRow';
+import SafeAiRow from './SafeAiRow';
 import TopPicksRow from './TopPicksRow';
 import ContinueWatching from './ContinueWatching';
 
@@ -27,6 +28,7 @@ const ProfilePage: React.FC = () => {
         <ProfileBanner />
       </div>
       <HighlightsRow />
+      <SafeAiRow />
       <TopPicksRow profile={profile} />
       <ContinueWatching profile={profile} />
     </>

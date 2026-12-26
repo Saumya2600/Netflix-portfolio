@@ -185,3 +185,49 @@
   margin-right: 5px;
   font-size: 1.2rem;
 }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #2d2d2d;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #e50914;
+  color: #fff;
+  font-size: clamp(0.85rem, 0.83rem + 0.1vw, 0.9rem);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.project-link svg {
+  font-size: 1.1rem;
+}
+
+.project-link:hover {
+  background: #f6121d;
+}
+
+.project-link:active {
+  transform: scale(0.97);
+}
+
+.project-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-link {
+    transition: none;
+  }
+}

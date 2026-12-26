@@ -11,7 +11,7 @@ const bannerData = {
     "I am a software engineer based in Halifax, Nova Scotia. I build AI document processing systems for insurance claims work on Azure and AWS, and I work directly with the people who use them.",
     "Before that I built data dashboards, and I hold a Master of Applied Computer Science from Dalhousie University."
   ],
-  resumeLink: { url: "https://drive.google.com/file/d/1UZ4VzHw8aFEtw0rj-faE1V6ITxIbwd-8/view?usp=drive_link" },
+  resumeLink: { url: "/resume.pdf" },
   linkedinLink: "https://www.linkedin.com/in/saum26/"
 };
 
