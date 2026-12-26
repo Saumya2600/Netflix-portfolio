@@ -31,10 +31,10 @@ const highlights: Highlight[] = [
       'Examiners correct outcomes and manage coverage and categorisation rules with version history and rollback, without a code deployment.'
   },
   {
-    tag: 'Davies Ember · AutoSQ',
-    title: 'Security questionnaires answered from approved answers',
+    tag: 'Open source · MCP server',
+    title: 'A stock research MCP server, free to use',
     outcome:
-      'AutoSQ matches each question to approved security answers with a confidence score, so reviewers know what to check.'
+      'Sam\'s Market Research Agent is open source and approved in the Official MCP Registry and on Glama. It exposes 11 read-only tools, including check_risk and a full research brief, and is live at market-brief-agent.onrender.com/mcp.'
   },
   {
     tag: 'Graphite · Company-wide',
