@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Architecture of Sam's Market Research Agent: an AI assistant calls the read-only MCP server, which reads free data from Alpaca and Yahoo Finance. The Stock Research Bot also uses the server. The server has 11 read-only tools, no order tool and no API key.">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d0f"/>
+      <stop offset="1" stop-color="#17171a"/>
+    </linearGradient>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e50914"/>
+    </marker>
+    <style>
+      .t { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .box-title { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f5f5f5; }
+      .box-line { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; fill: #b3b3b3; }
+      .box { fill: #1b1b1e; stroke: #333338; stroke-width: 1.5; }
+      .wire { stroke: #e50914; stroke-width: 2.2; fill: none; }
+      .chip { fill: #232327; stroke: #3a3a40; }
+      .chip-red { fill: #1a1012; stroke: #e50914; }
+      .chip-text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #e6e6e6; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+
+  <!-- header -->
+  <text x="48" y="64" class="t" font-size="34" font-weight="700" fill="#f5f5f5">Market Research Agent — how it works</text>
+  <text x="48" y="98" class="t" font-size="19" fill="#b3b3b3">Open source · 11 read-only tools · No order tool · No API key</text>
+  <rect x="48" y="114" width="84" height="4" fill="#e50914"/>
+
+  <!-- AI assistant -->
+  <rect x="48" y="200" width="232" height="160" rx="10" class="box"/>
+  <text x="70" y="240" class="box-title">AI assistant</text>
+  <text x="70" y="268" class="box-line">Claude, Grok, Gemini</text>
+  <text x="70" y="289" class="box-line">or any MCP client</text>
+  <rect x="70" y="308" width="150" height="34" rx="17" class="chip"/>
+  <text x="145" y="331" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#e6e6e6">MCP protocol</text>
+
+  <line x1="284" y1="280" x2="330" y2="280" class="wire" marker-end="url(#arrow2)"/>
+  <text x="307" y="264" text-anchor="middle" class="mono" font-size="13" fill="#8b8b8b">HTTPS</text>
+
+  <!-- MCP server -->
+  <rect x="344" y="150" width="372" height="262" rx="12" fill="#1a1012" stroke="#e50914" stroke-width="2"/>
+  <text x="366" y="190" class="box-title">MCP server</text>
+  <rect x="486" y="170" width="92" height="28" rx="14" fill="#1f6f3f"/>
+  <text x="532" y="189" text-anchor="middle" class="t" font-size="14" font-weight="600" fill="#d7ffe4">live</text>
+  <text x="366" y="218" class="mono" font-size="14" fill="#ffb3b8">market-brief-agent.onrender.com/mcp</text>
+
+  <rect x="366" y="236" width="158" height="36" rx="8" class="chip"/>
+  <text x="445" y="260" text-anchor="middle" class="chip-text">11 read-only tools</text>
+  <rect x="536" y="236" width="158" height="36" rx="8" class="chip-red"/>
+  <text x="615" y="260" text-anchor="middle" class="chip-text" fill="#ffb3b8">No order tool</text>
+  <rect x="366" y="284" width="158" height="36" rx="8" class="chip"/>
+  <text x="445" y="308" text-anchor="middle" class="chip-text">No API key</text>
+  <rect x="536" y="284" width="158" height="36" rx="8" class="chip"/>
+  <text x="615" y="308" text-anchor="middle" class="chip-text">read-only data</text>
+  <text x="366" y="350" class="box-line">get_research_brief: one stock, one call,</text>
+  <text x="366" y="371" class="box-line">data score 0–100 — not a prediction</text>
+  <text x="366" y="392" class="box-line">and not a buy signal.</text>
+
+  <!-- data sources -->
+  <rect x="782" y="142" width="240" height="106" rx="10" class="box"/>
+  <text x="804" y="178" class="box-title">Alpaca (free tier)</text>
+  <text x="804" y="203" class="box-line">Daily bars, quotes,</text>
+  <text x="804" y="223" class="box-line">market regime, news</text>
+
+  <rect x="782" y="300" width="240" height="106" rx="10" class="box"/>
+  <text x="804" y="336" class="box-title">Yahoo Finance</text>
+  <text x="804" y="361" class="box-line">Fundamentals and</text>
+  <text x="804" y="381" class="box-line">technicals</text>
+
+  <line x1="720" y1="222" x2="778" y2="196" class="wire" marker-end="url(#arrow2)"/>
+  <line x1="720" y1="336" x2="778" y2="352" class="wire" marker-end="url(#arrow2)"/>
+
+  <!-- open source and listed -->
+  <rect x="782" y="446" width="462" height="140" rx="10" class="box"/>
+  <text x="804" y="482" class="box-title">Open source and listed</text>
+  <text x="804" y="510" class="box-line">Official MCP Registry · version 1.1.0</text>
+  <text x="804" y="532" class="box-line">mcpservers.org</text>
+  <text x="804" y="558" class="mono" font-size="14" fill="#e6e6e6">github.com/Saumya2600/market-brief-agent</text>
+
+  <!-- stock bot -->
+  <rect x="344" y="484" width="372" height="102" rx="10" class="box"/>
+  <text x="366" y="520" class="box-title">Sam's Stock Research Bot</text>
+  <text x="366" y="546" class="box-line">The read-only /ask explainer answers through</text>
+  <text x="366" y="566" class="box-line">this server. check_risk uses the bot's regime limits.</text>
+  <line x1="530" y1="480" x2="530" y2="418" class="wire" marker-end="url(#arrow2)"/>
+
+  <!-- footer -->
+  <text x="48" y="676" class="t" font-size="17" fill="#8b8b8b">Read-only research tools. Not financial advice. Kept awake by UptimeRobot.</text>
+</svg>

@@ -5,6 +5,7 @@ import { SPRINGS } from '../motion/tokens';
 import { FaReact, FaNodeJs, FaAws, FaDatabase, FaDocker, FaAngular, FaGithub, FaGitlab, FaGoogle, FaJava, FaJenkins, FaMicrosoft, FaPython, FaVuejs } from 'react-icons/fa';
 import { SiRubyonrails,SiVercel, SiMysql,SiPostgresql, SiMongodb, SiMaterialdesign, SiHtml5, SiCss3, SiJquery, SiAwsamplify, SiFirebase, SiTerraform, SiArgo, SiTypescript } from 'react-icons/si';
 import { GrDeploy, GrKubernetes } from "react-icons/gr";
+import CaseStudies from './CaseStudies';
 
 import vesselTrackingImage from '../images/git-dash.png';
 import paymentAutomationImage from '../images/crm.png';
@@ -236,6 +237,7 @@ const Projects: React.FC = () => {
           </motion.div>
         ))}
       </div>
+      <CaseStudies />
     </div>
   );
 };

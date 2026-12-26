@@ -1,0 +1,162 @@
+/* Case studies that sit under the project grid on the Projects page. */
+.case-studies {
+  max-width: 1180px;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+}
+
+.case-studies-head {
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.case-studies-head h2 {
+  margin: 0 0 8px;
+  padding-left: 14px;
+  border-left: 4px solid #e50914;
+  color: #f5f5f5;
+  font-size: clamp(1.5rem, 1.25rem + 1.3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.case-studies-head p {
+  margin: 0;
+  padding-left: 18px;
+  color: #b3b3b3;
+  font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+}
+
+.case-studies-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.case-study {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 32px);
+  padding: clamp(20px, 3vw, 32px);
+  background: #1e1e1e;
+  border: 1px solid #2d2d2d;
+  border-radius: 12px;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.case-study:hover {
+  border-color: #3d3d3d;
+}
+
+.case-study-copy {
+  min-width: 0;
+}
+
+.case-study-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border: 1px solid #e50914;
+  border-radius: 999px;
+  color: #f5f5f5;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-study h3 {
+  margin: 0 0 16px;
+  color: #e50914;
+  font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.case-study dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 0;
+}
+
+.case-study dt {
+  margin-bottom: 4px;
+  color: #e50914;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-study dd {
+  margin: 0;
+  color: #d4d4d4;
+  font-size: clamp(0.93rem, 0.9rem + 0.15vw, 1rem);
+  line-height: 1.55;
+}
+
+.case-result {
+  padding-left: 14px;
+  border-left: 3px solid #e50914;
+}
+
+.case-result dd {
+  color: #f5f5f5;
+}
+
+.case-study-media {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.case-study-media figure {
+  margin: 0;
+}
+
+.case-study-media img,
+.case-study-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #2d2d2d;
+  background: #0d0d0f;
+  object-fit: cover;
+}
+
+.case-study-video {
+  cursor: pointer;
+}
+
+.case-study-media figcaption {
+  margin-top: 8px;
+  color: #8b8b8b;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Tablets: media sits above the text so diagrams stay readable. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .case-study.has-media .case-study-media {
+    order: -1;
+  }
+}
+
+/* Desktop: copy on the left, diagrams and video on the right. */
+@media (min-width: 1024px) {
+  .case-study.has-media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+  }
+
+  /* Text-only studies use the full width with the three parts side by side. */
+  .case-study.text-only dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study {
+    transition: none;
+  }
+}

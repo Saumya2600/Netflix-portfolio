@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Architecture of the L and H Payment Automation platform on Azure: documents go through Event Grid, Durable Functions and Document Intelligence, then GPT-4.1, validation and business rules, and a fixed decision order that stores reason events in Cosmos DB, with a reviewer portal for people and cloud operations around it.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d0f"/>
+      <stop offset="1" stop-color="#17171a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e50914"/>
+    </marker>
+    <style>
+      .t { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .layer { font-size: 14px; font-weight: 700; letter-spacing: 2px; fill: #e50914; }
+      .box-title { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 700; fill: #f5f5f5; }
+      .box-line { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; fill: #b3b3b3; }
+      .box { fill: #1b1b1e; stroke: #333338; stroke-width: 1.5; }
+      .wire { stroke: #e50914; stroke-width: 2.2; fill: none; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- header -->
+  <text x="48" y="64" class="t" font-size="34" font-weight="700" fill="#f5f5f5">L&amp;H Payment Automation — Azure architecture</text>
+  <text x="48" y="98" class="t" font-size="19" fill="#b3b3b3">Davies Ember Inc. · Event-driven pipeline with a fixed decision order</text>
+  <rect x="48" y="114" width="84" height="4" fill="#e50914"/>
+
+  <!-- layer 1 -->
+  <text x="48" y="154" class="t layer">1 · INGEST</text>
+
+  <rect x="48" y="170" width="278" height="92" rx="10" class="box"/>
+  <text x="70" y="207" class="box-title">Documents</text>
+  <text x="70" y="232" class="box-line">Invoices and verification forms</text>
+
+  <rect x="352" y="170" width="278" height="92" rx="10" class="box"/>
+  <text x="374" y="207" class="box-title">Event Grid</text>
+  <text x="374" y="232" class="box-line">Event-driven ingestion</text>
+
+  <rect x="656" y="170" width="278" height="92" rx="10" class="box"/>
+  <text x="678" y="207" class="box-title">Durable Functions</text>
+  <text x="678" y="232" class="box-line">Orchestration, retries,</text>
+  <text x="678" y="251" class="box-line">parallel processing</text>
+
+  <rect x="960" y="170" width="278" height="92" rx="10" class="box"/>
+  <text x="982" y="207" class="box-title">Document Intelligence</text>
+  <text x="982" y="232" class="box-line">Extracts and validates data</text>
+
+  <line x1="330" y1="216" x2="346" y2="216" class="wire" marker-end="url(#arrow)"/>
+  <line x1="634" y1="216" x2="650" y2="216" class="wire" marker-end="url(#arrow)"/>
+  <line x1="938" y1="216" x2="954" y2="216" class="wire" marker-end="url(#arrow)"/>
+
+  <!-- layer 2 (flows right to left) -->
+  <text x="48" y="304" class="t layer">2 · UNDERSTAND AND DECIDE</text>
+
+  <rect x="960" y="320" width="278" height="92" rx="10" class="box"/>
+  <text x="982" y="357" class="box-title">GPT-4.1</text>
+  <text x="982" y="382" class="box-line">Reads mixed documents</text>
+
+  <rect x="656" y="320" width="278" height="92" rx="10" class="box"/>
+  <text x="678" y="357" class="box-title">Validation and rules</text>
+  <text x="678" y="382" class="box-line">Business and carrier rules,</text>
+  <text x="678" y="401" class="box-line">confidence score per case</text>
+
+  <rect x="352" y="320" width="278" height="92" rx="10" fill="#1a1012" stroke="#e50914" stroke-width="2"/>
+  <text x="374" y="357" class="box-title">Fixed decision order</text>
+  <text x="374" y="382" class="box-line">Fallout › Human Review ›</text>
+  <text x="374" y="401" class="box-line">Mandatory Review › Pay</text>
+
+  <rect x="48" y="320" width="278" height="92" rx="10" class="box"/>
+  <text x="70" y="357" class="box-title">Cosmos DB</text>
+  <text x="70" y="382" class="box-line">Reason events, rules,</text>
+  <text x="70" y="401" class="box-line">configuration and versions</text>
+
+  <line x1="1099" y1="264" x2="1099" y2="314" class="wire" marker-end="url(#arrow)"/>
+  <line x1="956" y1="366" x2="940" y2="366" class="wire" marker-end="url(#arrow)"/>
+  <line x1="652" y1="366" x2="636" y2="366" class="wire" marker-end="url(#arrow)"/>
+  <line x1="348" y1="366" x2="332" y2="366" class="wire" marker-end="url(#arrow)"/>
+
+  <!-- layer 3 -->
+  <text x="48" y="450" class="t layer">3 · REVIEW AND OPERATE</text>
+
+  <rect x="48" y="466" width="560" height="104" rx="10" class="box"/>
+  <text x="70" y="502" class="box-title">Reviewer portal — React 19 + TypeScript, Python APIs</text>
+  <text x="70" y="527" class="box-line">Examiners, supervisors and admins: claim search, case assignment,</text>
+  <text x="70" y="546" class="box-line">review breakdowns, analytics and role-based access behind SSO</text>
+
+  <rect x="640" y="466" width="598" height="104" rx="10" class="box"/>
+  <text x="662" y="502" class="box-title">Cloud operations</text>
+  <text x="662" y="527" class="box-line">Terraform infrastructure as code · CI/CD across dev, test and prod</text>
+  <text x="662" y="546" class="box-line">API Management · monitoring and alerting · automated tests</text>
+
+  <path d="M491,414 L491,440 L328,440 L328,460" class="wire" marker-end="url(#arrow)"/>
+
+  <!-- footer -->
+  <rect x="48" y="636" width="1184" height="46" rx="10" fill="#161618" stroke="#2b2b2f"/>
+  <circle cx="76" cy="659" r="6" fill="#e50914"/>
+  <text x="96" y="665" class="t" font-size="17" fill="#e6e6e6">Home Health Agency invoice flow is live in production · new payment types onboard through configuration, without new code</text>
+</svg>
