@@ -1,5 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { FaCopy, FaCheck } from 'react-icons/fa';
 import './CaseStudies.css';
 import { SPRINGS } from '../motion/tokens';
 import lhArchitecture from '../images/lh-architecture.svg';
@@ -13,18 +15,28 @@ interface CaseMedia {
   poster?: string;
 }
 
+interface CaseConnect {
+  url: string;
+  steps: string[];
+  prompt: string;
+  note: string;
+}
+
 interface CaseStudy {
+  slug: string;
   tag: string;
   title: string;
   problem: string;
   decision: string;
   result: string;
   media?: CaseMedia[];
+  connect?: CaseConnect;
 }
 
 // All facts come from the resume, the portfolio brief and the live MCP server.
 const studies: CaseStudy[] = [
   {
+    slug: 'lh-payment-automation',
     tag: 'Davies Ember Inc. · Live in production',
     title: 'L&H Payment Automation',
     problem:
@@ -43,6 +55,7 @@ const studies: CaseStudy[] = [
     ]
   },
   {
+    slug: 'mcp-server',
     tag: 'Open source · MCP server · Live',
     title: "Sam's Market Research Agent",
     problem:
@@ -51,6 +64,16 @@ const studies: CaseStudy[] = [
       'Eleven read-only tools, no order tool and no API key. Data comes from free Alpaca and Yahoo Finance. get_research_brief returns one stock in one call, with a data score from 0 to 100. The score is a data score, not a prediction and not a buy signal.',
     result:
       'Live at market-brief-agent.onrender.com/mcp. Listed in the Official MCP Registry as version 1.1.0, on mcpservers.org and on Glama. The Stock Research Bot answers its read-only /ask questions through this server.',
+    connect: {
+      url: 'https://market-brief-agent.onrender.com/mcp',
+      steps: [
+        'Claude: Plugins → Add → Add custom connector. Paste the URL.',
+        'Grok: grok.com/connectors → New Connector → Custom. Paste the URL.',
+        'Gemini: Connected Apps. Add the URL.'
+      ],
+      prompt: 'Get the market regime and a quote for AMD.',
+      note: 'No API key. Read-only, with no order tool, and not financial advice. After a quiet period, the first call can take up to 50 seconds.'
+    },
     media: [
       {
         type: 'video',
@@ -68,6 +91,7 @@ const studies: CaseStudy[] = [
     ]
   },
   {
+    slug: 'stock-research-bot',
     tag: "Side project · Sam's Stock Research Bot",
     title: 'A paper-trading bot that shows its reasons',
     problem:
@@ -78,6 +102,7 @@ const studies: CaseStudy[] = [
       'Qualifying trades go to an Alpaca paper account. Every decision and every rejection shows in a dashboard with its reason, and the check_risk view uses the bot\'s regime limits.'
   },
   {
+    slug: 'autosq',
     tag: 'Davies Ember Inc. · AutoSQ',
     title: 'Security questionnaires answered from approved answers',
     problem:
@@ -88,6 +113,7 @@ const studies: CaseStudy[] = [
       'A serverless AWS platform behind Azure AD SSO. Reviewers know which answers to double-check, and reusable Terraform modules plus GitHub Actions CI/CD carry the deploys.'
   },
   {
+    slug: 'schema-automapper',
     tag: 'Davies Ember Inc. · Schema Automapper',
     title: 'Insurance schemas mapped with a person in the loop',
     problem:
@@ -131,7 +157,60 @@ const DemoVideo: React.FC<{ media: CaseMedia }> = ({ media }) => {
   );
 };
 
+// One-line setup for the live MCP server. Same steps as the project README.
+const McpConnect: React.FC<{ connect: CaseConnect }> = ({ connect }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(connect.url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked. The URL stays visible and can be selected by hand.
+    }
+  };
+
+  return (
+    <div className="case-connect">
+      <span className="case-connect-label">Try it now · no API key</span>
+      <div className="case-connect-row">
+        <code>{connect.url}</code>
+        <button type="button" className="case-connect-copy" onClick={copy}>
+          {copied ? <FaCheck aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
+          {copied ? 'Copied' : 'Copy URL'}
+        </button>
+      </div>
+      <p className="case-connect-status" role="status" aria-live="polite">
+        {copied ? 'URL copied to your clipboard.' : ''}
+      </p>
+      <ol className="case-connect-steps">
+        {connect.steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+      <p className="case-connect-prompt">Then ask: “{connect.prompt}”</p>
+      <p className="case-connect-note">{connect.note}</p>
+    </div>
+  );
+};
+
 const CaseStudies: React.FC = () => {
+  const { hash } = useLocation();
+
+  // Open a study from a home page card, for example /projects#case-mcp-server.
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
+
   return (
     <section className="case-studies" aria-labelledby="case-studies-heading">
       <div className="case-studies-head">
@@ -142,6 +221,7 @@ const CaseStudies: React.FC = () => {
         {studies.map((study, index) => (
           <motion.article
             key={study.title}
+            id={`case-${study.slug}`}
             className={`case-study ${study.media ? 'has-media' : 'text-only'}`}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -165,6 +245,7 @@ const CaseStudies: React.FC = () => {
                   <dd>{study.result}</dd>
                 </div>
               </dl>
+              {study.connect && <McpConnect connect={study.connect} />}
             </div>
             {study.media && (
               <div className="case-study-media">
