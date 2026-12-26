@@ -14,6 +14,7 @@ const Music = React.lazy(() => import('./pages/Music'));
 const Reading = React.lazy(() => import('./pages/Reading'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Certifications = React.lazy(() => import('./pages/Certifications'));
+const NotFound = React.lazy(() => import('./pages/NotFound'));
 
 // Start each page at the top.
 const ScrollToTop: React.FC = () => {
@@ -84,6 +85,11 @@ const PAGE_META: Record<string, PageMeta> = {
   }
 };
 
+const NOT_FOUND_META: PageMeta = {
+  title: 'Page not found | Saumya Shah',
+  description: 'This page is not available. Go back to the portfolio of Saumya Shah.'
+};
+
 const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
   let tag = document.head.querySelector<HTMLMetaElement>(selector);
   if (!tag) {
@@ -99,7 +105,8 @@ const RouteMeta: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const meta = PAGE_META[pathname] ?? DEFAULT_META;
+    const meta =
+      PAGE_META[pathname] ?? (pathname.startsWith('/profile/') ? DEFAULT_META : NOT_FOUND_META);
     const image = `${window.location.origin}/og-image.png`;
     document.title = meta.title;
     setMeta('meta[name="description"]', 'name', 'description', meta.description);
@@ -135,6 +142,7 @@ const App: React.FC = () => {
         <Route path="/reading" element={<Layout><Reading /></Layout>} />
         <Route path="/blogs" element={<Layout><Blogs /></Layout>} />
         <Route path="/certifications" element={<Layout><Certifications /></Layout>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
   );

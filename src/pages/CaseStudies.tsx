@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { track } from '@vercel/analytics/react';
 import { FaCopy, FaCheck } from 'react-icons/fa';
 import './CaseStudies.css';
 import { SPRINGS } from '../motion/tokens';
@@ -31,6 +32,7 @@ interface CaseStudy {
   result: string;
   media?: CaseMedia[];
   connect?: CaseConnect;
+  checks?: string[];
 }
 
 // All facts come from the resume, the portfolio brief and the live MCP server.
@@ -64,6 +66,11 @@ const studies: CaseStudy[] = [
       'Eleven read-only tools, no order tool and no API key. Data comes from free Alpaca and Yahoo Finance. get_research_brief returns one stock in one call, with a data score from 0 to 100. The score is a data score, not a prediction and not a buy signal.',
     result:
       'Live at market-brief-agent.onrender.com/mcp. Listed in the Official MCP Registry as version 1.1.0, on mcpservers.org and on Glama. The Stock Research Bot answers its read-only /ask questions through this server.',
+    checks: [
+      'check_mcp.py starts the server, lists the tools and calls several of them. It passes 17 of 17 checks.',
+      'The live health page returns 11 tools.',
+      'In Claude, the custom connector called get_market_regime and get_quote, and Claude wrote the answer.'
+    ],
     connect: {
       url: 'https://market-brief-agent.onrender.com/mcp',
       steps: [
@@ -164,6 +171,7 @@ const McpConnect: React.FC<{ connect: CaseConnect }> = ({ connect }) => {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(connect.url);
+      track('mcp_copy_url');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -245,6 +253,16 @@ const CaseStudies: React.FC = () => {
                   <dd>{study.result}</dd>
                 </div>
               </dl>
+              {study.checks && (
+                <div className="case-checks">
+                  <span className="case-checks-label">How I tested it</span>
+                  <ul>
+                    {study.checks.map((check) => (
+                      <li key={check}>{check}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {study.connect && <McpConnect connect={study.connect} />}
             </div>
             {study.media && (

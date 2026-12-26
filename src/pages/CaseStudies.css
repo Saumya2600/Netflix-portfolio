@@ -42,6 +42,37 @@
   transition: border-color var(--dur-base) var(--ease-out);
 }
 
+/* Proof that the MCP server works. */
+.case-checks {
+  margin-top: 20px;
+}
+
+.case-checks-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e50914;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-checks ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #d4d4d4;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.case-checks li {
+  margin-bottom: 6px;
+}
+
+.case-checks li::marker {
+  color: #e50914;
+}
+
 /* Setup box for the live MCP server. */
 .case-connect {
   margin-top: 20px;

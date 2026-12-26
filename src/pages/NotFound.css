@@ -1,0 +1,72 @@
+.not-found {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 96px 20px 60px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(700px 400px at 50% 0%, rgba(229, 9, 20, 0.22), transparent 65%),
+    #141414;
+}
+
+.not-found-code {
+  margin: 0;
+  color: #e50914;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #f5f5f5;
+}
+
+.not-found p {
+  margin: 0;
+  max-width: 520px;
+  color: #b3b3b3;
+  font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.not-found-home {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #e50914;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.not-found-home:hover {
+  background: #f6121d;
+}
+
+.not-found-home:active {
+  transform: scale(0.97);
+}
+
+.not-found-home:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-home {
+    transition: none;
+  }
+}

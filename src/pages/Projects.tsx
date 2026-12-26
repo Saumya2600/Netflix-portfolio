@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { track } from '@vercel/analytics/react';
 import './Projects.css';
 import { SPRINGS } from '../motion/tokens';
 import { FaReact, FaNodeJs, FaAws, FaDatabase, FaDocker, FaAngular, FaGithub, FaGitlab, FaGoogle, FaJava, FaJenkins, FaMicrosoft, FaPython, FaVuejs } from 'react-icons/fa';
@@ -227,6 +228,7 @@ const Projects: React.FC = () => {
                     href={project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => track('github_click', { project: project.title })}
                     aria-label={`Open ${project.title} code on GitHub in a new tab`}
                   >
                     <FaGithub aria-hidden="true" /> View code on GitHub
