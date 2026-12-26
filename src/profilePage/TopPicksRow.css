@@ -52,25 +52,30 @@
   transform: scale(1.05);
 }
 
+/* The label is always visible, so the card text never depends on hover. */
 .top-picks-row .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.55) 38%,
+    rgba(0, 0, 0, 0) 68%
+  );
   display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
-}
-
-.top-picks-row .pick-card:hover .overlay,
-.top-picks-row .pick-card:focus-visible .overlay {
-  opacity: 1;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 .top-picks-row .pick-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #fff;
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
   font-weight: bold;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }

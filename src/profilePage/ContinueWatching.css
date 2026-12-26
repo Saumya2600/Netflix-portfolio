@@ -24,25 +24,27 @@
   object-fit: cover;
 }
 
+/* The label is always visible, so the card text never depends on hover. */
 .continue-watching-row .overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.55) 38%,
+    rgba(0, 0, 0, 0) 68%
+  );
   display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-
-.continue-watching-row .pick-card:hover .overlay,
-.continue-watching-row .pick-card:focus-visible .overlay {
-  opacity: 1;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding: 10px 12px;
+  box-sizing: border-box;
 }
 
 .continue-watching-row .pick-label {
   color: #fff;
   font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
   font-weight: bold;
-  text-align: center;
+  text-align: left;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }

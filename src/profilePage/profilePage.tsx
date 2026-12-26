@@ -28,8 +28,8 @@ const ProfilePage: React.FC = () => {
         <ProfileBanner />
       </div>
       <HighlightsRow />
-      <SafeAiRow />
       <TopPicksRow profile={profile} />
+      <SafeAiRow />
       <ContinueWatching profile={profile} />
     </>
   );
