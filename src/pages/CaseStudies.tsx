@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { track } from '@vercel/analytics/react';
+import { trackClick } from '../utils/analytics';
 import { FaCopy, FaCheck } from 'react-icons/fa';
 import './CaseStudies.css';
 import { SPRINGS } from '../motion/tokens';
@@ -171,7 +171,7 @@ const McpConnect: React.FC<{ connect: CaseConnect }> = ({ connect }) => {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(connect.url);
-      track('mcp_copy_url');
+      trackClick('mcp_copy_url');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {

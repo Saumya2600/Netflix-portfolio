@@ -1,5 +1,5 @@
 import React from 'react';
-import { track } from '@vercel/analytics/react';
+import { trackClick } from '../utils/analytics';
 import './ProfileBanner.css';
 import PlayButton from '../components/PlayButton';
 import MoreInfoButton from '../components/MoreInfoButton';
@@ -18,7 +18,7 @@ const bannerData = {
 
 const ProfileBanner: React.FC = () => {
   const handlePlayClick = () => {
-    track('resume_click');
+    trackClick('resume_click');
     window.open(bannerData.resumeLink.url, '_blank');
   };
 
