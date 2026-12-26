@@ -3,6 +3,7 @@ import { useLocation, useParams } from 'react-router-dom';
 import './ProfilePage.css';
 
 import ProfileBanner from './ProfileBanner';
+import HighlightsRow from './HighlightsRow';
 import TopPicksRow from './TopPicksRow';
 import ContinueWatching from './ContinueWatching';
 
@@ -25,6 +26,7 @@ const ProfilePage: React.FC = () => {
       >
         <ProfileBanner />
       </div>
+      <HighlightsRow />
       <TopPicksRow profile={profile} />
       <ContinueWatching profile={profile} />
     </>
