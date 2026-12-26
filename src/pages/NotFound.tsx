@@ -10,7 +10,7 @@ const NotFound: React.FC = () => {
       <p>
         This episode is not available. The link may be old, or the page may have moved.
       </p>
-      <Link to="/profile/saumya" className="not-found-home">
+      <Link to="/" className="not-found-home">
         Back to home
       </Link>
     </main>

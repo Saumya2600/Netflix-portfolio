@@ -1,5 +1,89 @@
 /* Blogs.css */
 
+/* My own writing, above the list of inspiring posts. */
+.my-writing {
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  text-align: left;
+}
+
+.my-writing-title {
+  margin: 0 0 4px;
+  color: #f5f5f5;
+  font-size: clamp(1.4rem, 1.15rem + 1.2vw, 2rem);
+}
+
+.my-writing-intro {
+  margin: 0 0 16px;
+  color: #b3b3b3;
+  font-size: 1rem;
+}
+
+.my-post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border: 1px solid #2d2d2d;
+  border-left: 4px solid #e50914;
+  border-radius: 10px;
+  background: #1e1e1e;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.my-post-card:hover,
+.my-post-card:focus-visible {
+  border-color: #e50914;
+  background: #232323;
+}
+
+.my-post-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.my-post-tag {
+  color: #e50914;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.my-post-title {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.3;
+}
+
+.my-post-summary {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.my-post-link {
+  margin-top: 4px;
+  color: #e50914;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.my-post-card:hover .my-post-link,
+.my-post-card:focus-visible .my-post-link {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-post-card {
+    transition: none;
+  }
+}
+
 /* Import Google Fonts for consistency */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap');
 

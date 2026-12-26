@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import NetflixTitle from './NetflixTitle';
 import Layout from './Layout';
@@ -13,6 +13,7 @@ const ContactMe = React.lazy(() => import('./pages/ContactMe'));
 const Music = React.lazy(() => import('./pages/Music'));
 const Reading = React.lazy(() => import('./pages/Reading'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
+const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const Certifications = React.lazy(() => import('./pages/Certifications'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
 
@@ -73,7 +74,12 @@ const PAGE_META: Record<string, PageMeta> = {
   },
   '/blogs': {
     title: 'Blogs | Saumya Shah',
-    description: 'Articles on React, AI and WebAssembly that Saumya Shah finds useful.'
+    description: 'My post on keeping AI safe in production, plus articles on React, AI and WebAssembly that Saumya Shah finds useful.'
+  },
+  '/blogs/ai-safety-in-production': {
+    title: 'How I keep AI safe in production | Saumya Shah',
+    description:
+      'Five rules I use in real AI systems: people own the exceptions, rules stay out of code, every decision keeps a reason, AI numbers are checked, and research tools are read-only.'
   },
   '/browse': {
     title: "Who's watching? | Saumya Shah",
@@ -106,7 +112,8 @@ const RouteMeta: React.FC = () => {
 
   useEffect(() => {
     const meta =
-      PAGE_META[pathname] ?? (pathname.startsWith('/profile/') ? DEFAULT_META : NOT_FOUND_META);
+      PAGE_META[pathname] ??
+      (pathname === '/' || pathname.startsWith('/profile/') ? DEFAULT_META : NOT_FOUND_META);
     const image = `${window.location.origin}/og-image.png`;
     document.title = meta.title;
     setMeta('meta[name="description"]', 'name', 'description', meta.description);
@@ -128,7 +135,7 @@ const App: React.FC = () => {
       <ScrollToTop />
       <RouteMeta />
       <Routes>
-        <Route path="/" element={<Navigate to="/profile/saumya" replace />} />
+        <Route path="/" element={<Layout><ProfilePage /></Layout>} />
         <Route path="/intro" element={<NetflixTitle />} />
         <Route path="/browse" element={<Browse />} />
         <Route path="/profile/:profileName" element={<Layout><ProfilePage /></Layout>} />
@@ -141,6 +148,10 @@ const App: React.FC = () => {
         <Route path="/music" element={<Layout><Music /></Layout>} />
         <Route path="/reading" element={<Layout><Reading /></Layout>} />
         <Route path="/blogs" element={<Layout><Blogs /></Layout>} />
+        <Route
+          path="/blogs/ai-safety-in-production"
+          element={<Layout><BlogPost /></Layout>}
+        />
         <Route path="/certifications" element={<Layout><Certifications /></Layout>} />
         <Route path="*" element={<NotFound />} />
       </Routes>

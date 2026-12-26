@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import './Blogs.css';
 import { SPRINGS } from '../motion/tokens';
@@ -39,6 +40,25 @@ const blogsData = [
 const Blogs: React.FC = () => {
   return (
     <div className="blogs-container page-enter">
+      <section className="my-writing" aria-labelledby="my-writing-heading">
+        <h2 className="my-writing-title" id="my-writing-heading">
+          My writing
+        </h2>
+        <p className="my-writing-intro">Posts I wrote from my own work.</p>
+        <Link to="/blogs/ai-safety-in-production" className="my-post-card">
+          <span className="my-post-tag">Production AI</span>
+          <h3 className="my-post-title">How I keep AI safe in production</h3>
+          <p className="my-post-summary">
+            Five rules I use in real systems: people own the exceptions, rules stay out of code,
+            every decision keeps a reason, AI numbers are checked before they act, and research tools
+            are read-only by default.
+          </p>
+          <span className="my-post-link" aria-hidden="true">
+            Read the post
+          </span>
+        </Link>
+      </section>
+
       <h1 className="blogs-title">📝 Blogs That Inspire Me</h1>
       <p className="blogs-intro">A collection of insightful articles on React-globe, generative AI, and WebAssembly with React that I find inspiring.</p>
       <div className="blogs-list">

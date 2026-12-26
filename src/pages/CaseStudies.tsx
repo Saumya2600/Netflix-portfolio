@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { trackClick } from '../utils/analytics';
-import { FaCopy, FaCheck } from 'react-icons/fa';
+import { FaCopy, FaCheck, FaFilePdf } from 'react-icons/fa';
 import './CaseStudies.css';
 import { SPRINGS } from '../motion/tokens';
 import lhArchitecture from '../images/lh-architecture.svg';
@@ -25,6 +25,7 @@ interface CaseConnect {
 
 interface CaseStudy {
   slug: string;
+  pdf: string;
   tag: string;
   title: string;
   problem: string;
@@ -39,6 +40,7 @@ interface CaseStudy {
 const studies: CaseStudy[] = [
   {
     slug: 'lh-payment-automation',
+    pdf: '/case-studies/lh-payment-automation.pdf',
     tag: 'Davies Ember Inc. · Live in production',
     title: 'L&H Payment Automation',
     problem:
@@ -58,6 +60,7 @@ const studies: CaseStudy[] = [
   },
   {
     slug: 'mcp-server',
+    pdf: '/case-studies/mcp-server.pdf',
     tag: 'Open source · MCP server · Live',
     title: "Sam's Market Research Agent",
     problem:
@@ -99,6 +102,7 @@ const studies: CaseStudy[] = [
   },
   {
     slug: 'stock-research-bot',
+    pdf: '/case-studies/stock-research-bot.pdf',
     tag: "Side project · Sam's Stock Research Bot",
     title: 'A paper-trading bot that shows its reasons',
     problem:
@@ -110,6 +114,7 @@ const studies: CaseStudy[] = [
   },
   {
     slug: 'autosq',
+    pdf: '/case-studies/autosq.pdf',
     tag: 'Davies Ember Inc. · AutoSQ',
     title: 'Security questionnaires answered from approved answers',
     problem:
@@ -121,6 +126,7 @@ const studies: CaseStudy[] = [
   },
   {
     slug: 'schema-automapper',
+    pdf: '/case-studies/schema-automapper.pdf',
     tag: 'Davies Ember Inc. · Schema Automapper',
     title: 'Insurance schemas mapped with a person in the loop',
     problem:
@@ -253,6 +259,15 @@ const CaseStudies: React.FC = () => {
                   <dd>{study.result}</dd>
                 </div>
               </dl>
+              <a
+                className="case-pdf"
+                href={study.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackClick('case_pdf_download', { study: study.title })}
+              >
+                <FaFilePdf aria-hidden="true" /> Download one-page PDF
+              </a>
               {study.checks && (
                 <div className="case-checks">
                   <span className="case-checks-label">How I tested it</span>
