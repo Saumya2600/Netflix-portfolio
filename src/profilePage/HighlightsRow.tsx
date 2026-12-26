@@ -13,6 +13,12 @@ interface Highlight {
 // Each point comes from the resume. No new numbers or claims.
 const highlights: Highlight[] = [
   {
+    tag: 'Open source · MCP server',
+    title: 'A stock research MCP server, free to use',
+    outcome:
+      'Sam\'s Market Research Agent is open source and approved in the Official MCP Registry and on Glama. It exposes 11 read-only tools, including check_risk and a full research brief, and is live at market-brief-agent.onrender.com/mcp.'
+  },
+  {
     tag: 'Davies Ember · Live in production',
     title: 'Payment review that routes itself',
     outcome:
@@ -29,12 +35,6 @@ const highlights: Highlight[] = [
     title: 'Reviewers change rules, not code',
     outcome:
       'Examiners correct outcomes and manage coverage and categorisation rules with version history and rollback, without a code deployment.'
-  },
-  {
-    tag: 'Open source · MCP server',
-    title: 'A stock research MCP server, free to use',
-    outcome:
-      'Sam\'s Market Research Agent is open source and approved in the Official MCP Registry and on Glama. It exposes 11 read-only tools, including check_risk and a full research brief, and is live at market-brief-agent.onrender.com/mcp.'
   },
   {
     tag: 'Graphite · Company-wide',
